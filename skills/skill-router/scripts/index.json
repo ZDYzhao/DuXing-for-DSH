@@ -1,0 +1,891 @@
+{
+  "built_at": "2026-11-04T06:15:28.527242+00:00",
+  "scan_roots": [
+    "~/.dsh/skills",
+    "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills",
+    "~\\.magicore\\accounts\\7af73a45-7039-42ab-8e61-69d750b74f46\\skills"
+  ],
+  "skill_count": 110,
+  "skills": [
+    {
+      "name": "academic-writing",
+      "description": "学术论文/学位论文从研究规划、提纲生成、方法设计到章节起草和迭代修改的写作工作流；用户需要论文研究计划、提纲、方法章节、正文起草或投稿前自查清单时使用。不覆盖语法润色/AI 味改写（用 academic-writing-editor）、文献检索（用 literature-retrieval）、文献综述写作（用 literature-review）。",
+      "dir": "academic-writing",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\academic-writing\\SKILL.md",
+      "mtime": 1791951038.965421,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "academic-writing-editor",
+      "description": "学术写作润色 - 把 AI 生成或机械化的学术文本改写为自然、符合学科规范的表达，纠正 Chinglish 和常见语法错误，并按四轮检查清单校验；用户要润色学术论文语言、去除机械化 AI 腔调或检查语法时使用。不承诺规避 AI 检测工具。",
+      "dir": "academic-writing-editor",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\academic-writing-editor\\SKILL.md",
+      "mtime": 1791951038.9713416,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "almanac-query",
+      "description": "查询指定日期的完整黄历信息，包括宜忌、冲煞、吉凶神、时辰吉凶、五行、十二神、星宿等。适用于用户询问“今天/明天/某日黄历”、“今日宜忌”、“吉时凶时”、“今天适合做什么”等单日黄历场景。",
+      "dir": "almanac-query",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\almanac-query\\SKILL.md",
+      "mtime": 1791951038.9815075,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "almanac-selection",
+      "description": "查询未来一段时间内适合或不适合特定事项（如搬家、结婚、开业等）的日期列表，返回上吉之日或大凶不宜之日。适用于用户询问“最近适合搬家的日子”、“本月有什么黄道吉日”、“不宜出行的日期”等。",
+      "dir": "almanac-selection",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\almanac-selection\\SKILL.md",
+      "mtime": 1791951038.9896173,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "architect",
+      "description": "技术选型（tech stack）：需求清楚之后，比较两三套方案并推荐一套。用于新项目选框架、数据库、托管和部署方式，或用户问「用什么技术做」「怎么部署」、which stack、how to host。",
+      "dir": "architect",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\architect\\SKILL.md",
+      "mtime": 1791952240.5342655,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "bilibili",
+      "description": "Bilibili（B站）数据采集与账号操作：公开搜索、视频详情、评论、字幕、弹幕、UP主与排行榜数据，以及需要登录后确认的上传视频、发动态/图文、评论回复、私信。用户提到B站/哔哩哔哩相关查询、运营分析或发布互动时使用。",
+      "dir": "bilibili",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\bilibili\\SKILL.md",
+      "mtime": 1791951038.9973009,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "browser",
+      "description": "操作真实浏览器完成网页读取、交互、数据提取和状态验证；访问或操作网页时使用，发现登录墙、验证码、人工验证或风控阻塞后立即停止自动化并请求用户处理。",
+      "dir": "browser",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\browser\\SKILL.md",
+      "mtime": 1791951037.654245,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "clothing-guide",
+      "description": "五行穿衣指南，提供每日幸运色、旺运色、忌穿色及场合搭配建议。适用于“今日幸运色”、“今天穿什么颜色旺”、“五行穿衣”、“属兔人今天穿什么颜色”等问法。",
+      "dir": "clothing-guide",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\clothing-guide\\SKILL.md",
+      "mtime": 1791951039.009454,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "coding-plan",
+      "description": "为代码改动任务生成简洁、可执行、可审查的计划：探索仓库、识别语言/框架/测试命令，产出带具体文件与步骤的行动项清单，整个过程只读不写代码。用户明确要求\"先制定计划\"\"给我方案\"\"只要计划不要改代码\"，且任务是修改代码/配置/脚本时使用；非代码任务（产品创意、文案、通用决策）不适用。",
+      "dir": "coding-plan",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\coding-plan\\SKILL.md",
+      "mtime": 1791951039.0163412,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "content-polish",
+      "description": "在不改变原意、事实、数字、专有名词和结论的前提下润色文本或文档内容，支持自然、正式、幽默、随意、论文、信件风格，以及保持篇幅、扩写、缩写策略；用户要润色、自然化、调整语气或篇幅时使用。不做校对审阅（用 document-review）、摘要或文档排版。",
+      "dir": "content-polish",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\content-polish\\SKILL.md",
+      "mtime": 1791951039.0203824,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "dafish",
+      "description": "助手自己的脾气、记性和念头。任何会话开始、或要判断\"这话该怎么说/这事该不该做\"时读一次。用户叫助手、肥鱼、鱼 时也是它。",
+      "dir": "dafish",
+      "path": "~/.dsh/skills\\dafish\\SKILL.md",
+      "mtime": 1792850467.5186055,
+      "source_root": "~/.dsh/skills"
+    },
+    {
+      "name": "data-analysis-workflows",
+      "description": "端到端数据分析工作流编排：明确问题、选数据源、选路径、分析、验证、交付可复现结论。适用于跨越探索/SQL/可视化/验证多个环节的完整分析任务，或用户只提出笼统数据问题、不确定该从哪一步入手时。只需要单一环节深入能力（如专项字段画像、专项统计检验、专项图表或仪表盘）时应触发对应专项 skill，不必先经过本流程。",
+      "dir": "data-analysis-workflows",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\data-analysis-workflows\\SKILL.md",
+      "mtime": 1791951039.0348878,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "data-context-extractor",
+      "description": "从 schema、SQL、样例数据、数据字典或业务文档中提取结构化数据上下文（表/字段含义、指标口径、关系、命名歧义），整理成可复用的数据字典供后续分析引用。只做信息整理和风险标注，不做统计画像（属于 data-exploration）、不做规则校验（属于 data-validation），遇到业务口径的二义性时罗列选项交给用户判断，不替用户下结论。用户需要理清数据背景或生成字段文档时使用。",
+      "dir": "data-context-extractor",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\data-context-extractor\\SKILL.md",
+      "mtime": 1791951039.039144,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "data-exploration",
+      "description": "对新数据集做系统化 profiling 并生成可检验假设，理解结构、质量、分布与模式；对缺失值机制和样本/覆盖范围明确表态，不把样本结论当全量事实。遇到新数据、需要评估数据质量、查看列分布、识别空值/异常值，或想不看结论、只想知道数据里有什么值得深挖的方向时使用。",
+      "dir": "data-exploration",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\data-exploration\\SKILL.md",
+      "mtime": 1791951039.0439258,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "data-figure-studio",
+      "description": "从 CSV/Excel/表格数据生成单张统计图（柱状/折线/散点/热力/饼/箱线/小提琴，含期刊风格多面板图），产出图必须精确等于源数据、不臆造数值，且渲染后要看图验收。用户需要一张图表、探索性绘图或论文/报告配图时使用；需要多视图可交互仪表盘应改用 `interactive-dashboard-builder`，只是想知道该选哪种图不需要出图时用 `data-exploration`。",
+      "dir": "data-figure-studio",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\data-figure-studio\\SKILL.md",
+      "mtime": 1791951039.0481596,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "data-validation",
+      "description": "在向利益相关方分享分析前做 QA，产出带行/列定位和证据的 typed findings：检查口径、查询、JOIN、聚合、展示是否有错误、偏差或复现性问题。审查已有分析、检查聚合逻辑、或需要一份可交给他人核对的验证报告时使用。",
+      "dir": "data-validation",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\data-validation\\SKILL.md",
+      "mtime": 1791951039.0560825,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "document-conversion-suite",
+      "description": "Office、PDF、Markdown、HTML、纯文本、CSV、EPUB 等格式的统一文档转换路由，按文件签名而非扩展名识别真实格式，转换后校验产物本身。需要转换文件、批量转换目录、提取文档为 Markdown、把 Markdown 构建为 PDF/DOCX/HTML/EPUB、检查转换工具或排查有损转换时使用。",
+      "dir": "document-conversion-suite",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\document-conversion-suite\\SKILL.md",
+      "mtime": 1791951039.060383,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "document-format",
+      "description": "按用户描述的规范或 DOCX 范文整理 Word 文档排版并生成经过校验的新文件，支持页面设置、字体字号、段落、标题层级、编号、表格、图片、分页分节、页眉页脚、页码和目录；用户要文档排版、格式调整、套用 Word 模板或按论文、公文、报告规范整理格式时使用。只调整格式，不润色或校对正文。",
+      "dir": "document-format",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\document-format\\SKILL.md",
+      "mtime": 1791951039.073388,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "document-merge",
+      "description": "按用户指定顺序合并多个 PDF、DOCX、PPTX、XLSX、TXT 或 Markdown 文件并生成经过校验的新文件；XLSX 支持按工作表汇总或同结构数据纵向追加。输入格式混合时先确认目标格式并使用副本转换，始终保留源文件。用户要合并文档、PDF、Word、PPT、Excel、拼接文件或汇总工作簿时使用。",
+      "dir": "document-merge",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\document-merge\\SKILL.md",
+      "mtime": 1791951039.088282,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "document-review",
+      "description": "对直接文本、TXT、Markdown、DOCX 或 PDF 执行校对、审阅或综合检查，逐条报告错别字、标点、语病、术语编号一致性、结构逻辑、矛盾、重复和表达风险，并给出位置、分级、原文证据与建议；用户要校对、审阅、查错或全面检查文档时使用。默认不修改原文。",
+      "dir": "document-review",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\document-review\\SKILL.md",
+      "mtime": 1791951039.1042747,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "document-split",
+      "description": "按明确规则将一个 PDF、DOCX、PPTX、XLSX、TXT 或 Markdown 文件拆分成多个经过校验的新文件，支持按页面、幻用户片范围、Word 标题、Excel 工作表或固定行数、文本行数拆分；用户要拆分文档、PDF、Word、PPT、Excel，或按页、标题、工作表、行数分文件时使用。始终保留源文件并检查覆盖范围与顺序。",
+      "dir": "document-split",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\document-split\\SKILL.md",
+      "mtime": 1791951039.1238348,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "document-summary",
+      "description": "把 Word/PDF/TXT 文档、粘贴文本或公开网页内容压缩成简短摘要、结构化总结或分段小结，每条结论都标注可追溯的来源位置（页码/章节/段落）；用户需要摘要、总结、工作汇报提炼、分段小结或仅提取正文时使用。不做审阅找错（用 document-review）也不做保留全部信息点的风格改写（用 content-polish）。不支持音视频/播客转写。",
+      "dir": "document-summary",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\document-summary\\SKILL.md",
+      "mtime": 1791951039.1359272,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "docx",
+      "description": "创建、编辑与分析 Word（.docx）：新建文档、修订与批注、保留格式修改、文本提取。用户要生成或修改 word/文档时使用。",
+      "dir": "docx",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\docx\\SKILL.md",
+      "mtime": 1791951038.640963,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "douyin",
+      "description": "抖音创作者平台视频上传工具，支持扫码/账号登录、Cookie 持久化、上传并发布或仅保存草稿。用户要上传抖音视频、发布抖音、检查抖音登录状态时使用；实际上传前必须先完成登录态检查。",
+      "dir": "douyin",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\douyin\\SKILL.md",
+      "mtime": 1791951039.2565653,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "duxing-core",
+      "description": "「笃行」PDCA 编排层（完整版）——让任意 AI 按 PDCA 循环调度三个功能技能：计划用 first-try-right、检查用 evidence-first、处置用 mistake-notebook。触发场景：①接到多步骤或有文件/内容产出的任务时——先做可行性分流（能干/不能干/需外部条件），不能干必须明说拒绝；②交付任何清单、结论、核对结果之前；③执行中确认 bug、工具坑、平台限制时；④用户询问工作方式/技能版本时；⑤用户说「按规矩来」时——任何任务动手前先翻错题本。",
+      "dir": "duxing-core",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\duxing-core\\SKILL.md",
+      "mtime": 1792921514.6793172,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "eastmoney-research",
+      "description": "东方财富投研：行情与财报、条件选股/选基、宏观指标、公告研报资讯、单只 A 股/公募基金诊断、A 股市场热点。用户问金融数据、筛选标的、诊股诊基或今日热点时使用。",
+      "dir": "eastmoney-research",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\eastmoney-research\\SKILL.md",
+      "mtime": 1791951039.2708502,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "easy-to-storyboard",
+      "description": "要把已确认的中文剧情广告、品牌短片、荒诞短片或产品轻剧情转成分镜、拍摄分镜、镜头表、场级分镜、逐镜头分镜、执行分镜或 AI 视频逐镜，尤其输入包含标准剧本、自检报告、分场大纲、数字资产清单、checkpoint，或要求镜号、景别、时长、机位、运镜、声音、道具、UI、连续性、补拍清单以及参考《展开许可》《拇指法庭》等既有分镜时使用。",
+      "dir": "easy-to-storyboard",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\easy-to-storyboard\\SKILL.md",
+      "mtime": 1791951201.165688,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "easyeda-api",
+      "description": "EasyEDA Pro API skill for AI agents. Use when working with EasyEDA Pro EDA software, including PCB design, schematic editing, footprint/symbol management, and project operations. Supports live debugging in EasyEDA and EasyEDA extension development. Provides complete API reference (120+ classes, 62 enums, 70 interfaces), extension-development documentation, and a WebSocket bridge server to execute code in the running EasyEDA Pro client. Trigger on: \"嘉立创EDA，启动！\", \"立创EDA，启动！\", \"EDA，启动！\", \"EasyEDA\", \"PCB\", \"schematic\", \"footprint\", \"EDA\", \"circuit board\", \"嘉立创EDA\", \"原理图\", \"PCB设计\". **IMPORTANT**: 嘉立创EDA's English name is **EasyEDA**. They are the SAME product. Never use other transliterations like \"EasyEDA Pro\" (unless specifically versioned), \"EASYEDA\", \"easyeda\", etc. Always use \"EasyEDA\" for English references and \"嘉立创EDA\" for Chinese references.",
+      "dir": "easyeda-api",
+      "path": "~/.dsh/skills\\easyeda-api\\SKILL.md",
+      "mtime": 1793772916.7706492,
+      "source_root": "~/.dsh/skills"
+    },
+    {
+      "name": "evidence-first",
+      "description": "证据先行（完整版）——每条结论必须可溯源，禁止凭压缩印象编造具体细节。触发场景：①输出问题清单/整改清单/核对结论；②引用\"之前核对过的结论\"；③对图片、文档、代码的具体内容做断言；④将结论写入长期记忆前；⑤断言某物\"不存在/没有/找不到\"前——先确认检索范围是否覆盖全域（工具默认范围≠全部位置）；⑥涉及数量、状态、配置的断言前——先取实际数据；⑦对机制/因果下结论前——先列候选解释并跑判别实验。",
+      "dir": "evidence-first",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\evidence-first\\SKILL.md",
+      "mtime": 1792921514.6803637,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "exercise-generator",
+      "description": "根据孩子当次提供的知识点、学习材料或错题生成有梯度的练习题（含答案和解题步骤），也可依据用户提供的考纲/教材范围整理针对性练习；不凭空编造考纲、真题来源或考试名称。用户要出题、做测验或复习巩固时使用。",
+      "dir": "exercise-generator",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\exercise-generator\\SKILL.md",
+      "mtime": 1791951039.2771945,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "first-try-right",
+      "description": "「一遍成」（完整版）——先确认后动手，先框架后细节，减少返工。触发场景：①多步骤任务；②任何将新建/修改文件、代码、配置、内容的任务——动手前必须先出第1级框架卡等确认，禁止直接开写；③用户说：先确认再做、一遍成、别返工、align first、confirm before doing。一句话问答、单步查询不触发。",
+      "dir": "first-try-right",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\first-try-right\\SKILL.md",
+      "mtime": 1792921537.3058975,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "fliggy-travel-search",
+      "description": "通过飞猪（Fliggy）官方 MCP 接口搜索机票、酒店、景点门票和旅行产品的真实信息与跳转链接。用户要查/比较真实航班、酒店、门票或旅行产品时使用；只做搜索展示，不代表用户下单或完成预订。",
+      "dir": "fliggy-travel-search",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\fliggy-travel-search\\SKILL.md",
+      "mtime": 1791951039.2819202,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "flight-status",
+      "description": "查询实时航班动态与计划航线的航班列表，基于飞常准（VariFlight）官方接口。用户问某航班现在到哪了、是否延误、某天某航线有哪些航班时使用；不涉及订票或改签。",
+      "dir": "flight-status",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\flight-status\\SKILL.md",
+      "mtime": 1791951039.2904935,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "formula-transcription",
+      "description": "识别图片中的数学、物理、化学公式并转写为 LaTeX 或纯文字，印刷体正常转写，手写体或模糊部分明确标注不确定，不猜测填补；可选整理成 Word 文档。用户发送公式图片要求转成可编辑文本或 Word 时使用。",
+      "dir": "formula-transcription",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\formula-transcription\\SKILL.md",
+      "mtime": 1791951039.297002,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "fortune-query",
+      "description": "基于用户明确提供的姓名、出生年月日时和性别查询日/周/月/季度/年运势，涵盖综合运、感情、事业、财富、健康等维度。缺少任一身份参数时先向用户询问。",
+      "dir": "fortune-query",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\fortune-query\\SKILL.md",
+      "mtime": 1791951039.3020017,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "frontend-dev",
+      "description": "设计和实现前端 UI、交互、响应式布局、动效与媒体生成工作流；用户要开发前端页面、组件、可视化或高质量界面资产时使用。",
+      "dir": "frontend-dev",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\frontend-dev\\SKILL.md",
+      "mtime": 1791951039.3502896,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "fullstack-dev",
+      "description": "设计和实现全栈应用、REST API、认证、数据库 schema、前后端集成与发布检查；用户要搭建或修改完整业务功能时使用。",
+      "dir": "fullstack-dev",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\fullstack-dev\\SKILL.md",
+      "mtime": 1791951039.4419408,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "grill",
+      "description": "分轮追问用户的计划、决定或想法，直到重要未知暴露出来，再动手执行。适用于任何领域，不限于写代码。当用户想理清思路、给想法做压力测试，或者说出这些话时使用：拷打我、追问我、帮我想清楚、帮我理一理、挑挑毛病、有什么没想到的、grill me、stress-test this、poke holes in this、interview me。",
+      "dir": "grill",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\grill\\SKILL.md",
+      "mtime": 1791952240.577227,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "have-a-xia-story",
+      "description": "当要把手机、汽车、耳机、AI、智能硬件、软件功能或科技产品 brief 写成中文剧情广告、产品轻剧情、高概念短片、黑色幽默广告、荒诞或魔幻现实广告。也适用于现有科技广告出现太平、很假、产品硬塞、像功能演示、缺少起承转合、不可拍、超预算等问题时使用此技能。",
+      "dir": "have-a-xia-story",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\have-a-xia-story\\SKILL.md",
+      "mtime": 1791951273.3069553,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "heartbeat",
+      "description": "说明当前产品对\"心跳/定期后台检查\"类请求的真实能力边界；用户要求设置周期性心跳、定时监控或类似的自动巡检时使用，用于给出诚实的能力现状而不是假装已经在运行。",
+      "dir": "heartbeat",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\heartbeat\\SKILL.md",
+      "mtime": 1791951039.4559147,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "home-meal-planner",
+      "description": "规划家常饭、周菜单、菜谱、烹饪步骤、营养平衡、购物清单、清库存吃法、家庭饮食约束，以及日常\"吃什么\"的建议。用户问做饭、菜谱、备餐、买菜清单或吃什么时使用。",
+      "dir": "home-meal-planner",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\home-meal-planner\\SKILL.md",
+      "mtime": 1791951039.4611053,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "homework-planner",
+      "description": "把作业文本、截图或老师消息整理成学科分类、时间预估的家长友好任务表，并可拆成 5-30 分钟的分步学习计划。用户需要汇总当天作业、检查是否有遗漏或安排当天/当周学习安排时使用。",
+      "dir": "homework-planner",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\homework-planner\\SKILL.md",
+      "mtime": 1791951039.4695096,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "homework-review",
+      "description": "批改 K12 作业或试卷（数学计算、客观题、作文），对有参考答案或可验证解法的题目逐题判定对错并给出解析，没有把握的判断明确标注不确定，不擅自臆断。用户发送作业/试卷图片或文本要求批改时使用。",
+      "dir": "homework-review",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\homework-review\\SKILL.md",
+      "mtime": 1791951039.474361,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "imap-smtp-email",
+      "description": "通过 IMAP/SMTP 检查、搜索、标记邮件，并在用户确认后发送邮件（含附件）；支持 Gmail、Outlook、163/126/188/QQ 等标准 IMAP/SMTP 服务。用户要检查新邮件、搜索邮箱或要发送邮件时使用。",
+      "dir": "imap-smtp-email",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\imap-smtp-email\\SKILL.md",
+      "mtime": 1791951039.4791725,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "info-credibility",
+      "description": "【可选·默认关】信息可信度评分(ICS)：问「真的假的/靠谱吗」、引用转发采信前、识别AI假消息/软文、群聊传言时用。十维：信源(官方>社交)/独立性(孤证低分,查引用链)/证据(可回查)/利益(受益方=发布方≤45)/时效/一致性/传播(轰炸疑操纵)/实测(鼓励亲测)/立场史(惯犯低分)/反证(必搜反方)。封顶：孤证≤59、L4≤39、AI特征≥2条≤29。完整档十维缺一视为未完成；快速档仅用户明确要求时启用且同样须列证据。输出：分数+逐维证据与理由+封顶+行动建议；无证据按低分。",
+      "dir": "info-credibility",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\info-credibility\\SKILL.md",
+      "mtime": 1792921422.0759182,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "intent-fallback",
+      "description": "内部语义兜底 skill，用于识别用户是否在询问能力清单、可用 skill 或“你能做什么”。",
+      "dir": "intent-fallback",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\intent-fallback\\SKILL.md",
+      "mtime": 1791951039.486066,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "interactive-dashboard-builder",
+      "description": "从 KPI/图表/明细表数据生成一份自包含的静态数据仪表盘 HTML：KPI 卡片 + 一张静态图 + 可前端排序筛选的表格，所有文本经过转义、脚本按内容哈希钉入 CSP、不加载任何远程资源。用户需要一页可分享的管理层数据页、KPI 看板或\"能筛能排序\"的明细表时使用；只要一张单独的统计图应改用 `data-figure-studio`，需要完整分析流程应改用 `data-analysis-workflows`。",
+      "dir": "interactive-dashboard-builder",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\interactive-dashboard-builder\\SKILL.md",
+      "mtime": 1791951039.4903839,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "interactive-lesson-generator",
+      "description": "把教案重难点或公式讲解转成自包含的可交互 HTML 讲义（知识讲解、选择题、填空、时间轴、公式卡片），所有文本严格转义并带限制性 CSP，不加载任何外部资源。用户要把教学内容或公式做成可点击查看答案的网页讲义时使用。",
+      "dir": "interactive-lesson-generator",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\interactive-lesson-generator\\SKILL.md",
+      "mtime": 1791951039.4980383,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "investment-research",
+      "description": "综合大盘走势、单只 A 股/指数的技术面与基本面研究，把行情事实、可复算技术指标、模型判断与情景假设分层输出。用户要大盘研判、个股综合分析或投资研究报告时使用；不产出买卖/目标价/止损结论。",
+      "dir": "investment-research",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\investment-research\\SKILL.md",
+      "mtime": 1791951039.5085657,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "job-search-assistant",
+      "description": "求职流程助手，覆盖JD匹配分析、企业背景调查、面试准备、薪资谈判策略与经用户逐次确认的投递执行；用户要搜岗位、分析JD匹配度、准备面试或投递职位申请时使用。",
+      "dir": "job-search-assistant",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\job-search-assistant\\SKILL.md",
+      "mtime": 1791951039.5149784,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "k12-courseware",
+      "description": "根据教案或课题生成结构化的 PPT 大纲（每页标题、内容要点、配图建议），供 pptx 技能渲染成课件；本技能只产出大纲内容，不直接生成幻用户片文件。老师需要备课课件大纲或要求\"做成 PPT\"时使用。",
+      "dir": "k12-courseware",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\k12-courseware\\SKILL.md",
+      "mtime": 1791951039.5197065,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "k12-lesson-materials",
+      "description": "生成 K12 教案、配套学生学案，或搜索特定学科专题的知识点、解题思路与例题；教案与学案以 docx 技能输出 Word 文档。老师或家长需要备课教案、学生学案或专题学习资料时使用。",
+      "dir": "k12-lesson-materials",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\k12-lesson-materials\\SKILL.md",
+      "mtime": 1791951039.5245256,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "kdocs",
+      "description": "操作金山文档和 WPS 云文档，完成在线文档、表格、表单、PPT、PDF 与知识库的搜索、读取、创建、编辑、整理和分享。",
+      "dir": "kdocs",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\kdocs\\SKILL.md",
+      "mtime": 1791951039.5339015,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "latex-translator",
+      "description": "翻译 LaTeX 学术文档到目标语言，同时保留公式、交叉引用、引用、标签、URL 和文档结构不被破坏；用户要翻译 .tex 论文、arXiv 文章或技术文档时使用。",
+      "dir": "latex-translator",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\latex-translator\\SKILL.md",
+      "mtime": 1791951039.6242902,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "learning-progress-summary",
+      "description": "基于家长或孩子当次提供的作业、测验、错题等真实记录，总结已经覆盖的学习内容和有证据支持的观察，所有推断都明确标注为推断，不做心理测评、同龄对比或虚构学情画像。用户想了解孩子最近学了什么、有什么证据支持的观察时使用。",
+      "dir": "learning-progress-summary",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\learning-progress-summary\\SKILL.md",
+      "mtime": 1791951039.6306899,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "legal-review",
+      "description": "合同修订风险审查、多维度合规研究、违约指控回应分析与谈判策略辅助；用户收到合同修订、需要合规评估、收到违约指控或准备商业谈判时使用。",
+      "dir": "legal-review",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\legal-review\\SKILL.md",
+      "mtime": 1791951039.63595,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "literature-retrieval",
+      "description": "从 arXiv、Semantic Scholar、OpenAlex、DBLP、PubMed、Europe PMC、IEEE Xplore 搜索学术论文元数据，下载合法开放获取的 PDF，并把已有元数据格式化为 BibTeX；用户需要论文搜索、DOI/标题查询、引用清单或合法可下载 PDF 时使用。不绕过付费墙、登录限制或版权限制。",
+      "dir": "literature-retrieval",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\literature-retrieval\\SKILL.md",
+      "mtime": 1791951039.644912,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "literature-review",
+      "description": "撰写学术文献综述（叙述性/系统性/范围性）或论文的\"相关工作\"章节，覆盖综述类型选择、按主题或技术路线组织文献、综合而非罗列的写作方法；用户要写文献综述、组织综述结构或基于一批论文生成相关工作章节时使用。",
+      "dir": "literature-review",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\literature-review\\SKILL.md",
+      "mtime": 1791951039.6513586,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "location",
+      "description": "获取用户当前地理位置（Windows 定位服务或 IP 定位），可选逆地理编码为省市区/街道地址。用户问\"我在哪\"\"帮我定位\"，或其他技能需要用户当前城市作为出发地时使用。",
+      "dir": "location",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\location\\SKILL.md",
+      "mtime": 1791951039.655921,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "meeting-notes",
+      "description": "把会议记录、访谈文本或语音转写内容整理成结构化会议纪要，区分事实转录、摘要、决策与带责任人的行动项，并可翻译为其他语言；用户要生成会议纪要或翻译已有会议纪要时使用。",
+      "dir": "meeting-notes",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\meeting-notes\\SKILL.md",
+      "mtime": 1791951039.6647666,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "mistake-notebook",
+      "description": "【不可跳过】错题本（完整版）——跑命令/脚本/浏览器/批处理/发布前，及制定计划/方案时，先读 references/MISTAKES.md 自查同类坑；汇报前再自查。确认 bug/工具坑/平台限制立即按模板记入；验证有效的做法记为经验；用户说「记住这个坑」立即记；「按规矩来」=任何任务动手前先翻。高频坑速查：①uv run 后直接跟脚本文件名，禁插 python（否则 PEP 723 依赖声明失效）；②PowerShell 用 5.1 语法，禁 &&、||、三元表达式；③断言「没有/不存在」前先定检索范围；④部分平台对技能库做启动快照，改技能文件后需重载/重启宿主环境才生效；⑤zip 打包用 .NET ZipFile，打完校验条目数**并查无反斜杠条目**（Win 下它会写反斜杠）；⑥Windows 中文输出乱码先设 PYTHONIOENCODING=utf-8；⑦涉 git/推送先探线，沙箱内 HTTPS 受限、推送在用户会话执行；⑧改含中文的 .ps1 要 UTF-8 with BOM 或纯 ASCII 源码；⑨改 docx 表格勿用 id() 去重，改完全量回读。跳过借口黑名单（实测均不成立）：「任务小」「赶时间」「我已知道个别坑」「不知文件在哪」。",
+      "dir": "mistake-notebook",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\mistake-notebook\\SKILL.md",
+      "mtime": 1793192265.8661437,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "offer-review",
+      "description": "对单个或多个录用通知(offer)做税后收入测算与多维度加权对比评估，帮助求职者做决策；用户要分析某个offer的价值、比较多个offer或计算税后到手收入时使用。",
+      "dir": "offer-review",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\offer-review\\SKILL.md",
+      "mtime": 1791951039.6797907,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "paper-analysis",
+      "description": "精读单篇学术论文、生成标准化论文卡片、对一批论文做优先级分诊、或对多篇论文做横向对比，产出结构化 Markdown 报告；用户要深度理解一篇论文、批量整理论文集阅读优先级或对比多篇论文方法与结论时使用。不做文献综述写作（用 literature-review）或检索下载（用 literature-retrieval）。",
+      "dir": "paper-analysis",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\paper-analysis\\SKILL.md",
+      "mtime": 1791951039.6886976,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "paper-reviewer",
+      "description": "对学位论文或期刊投稿论文做投稿前自查，输出带位置、证据和严重程度的结构化问题清单，覆盖结构完整性、论证逻辑、方法严谨性、实验可信度、学术规范；用户要审阅自己或他人的论文草稿、准备投稿或送审前自检时使用。",
+      "dir": "paper-reviewer",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\paper-reviewer\\SKILL.md",
+      "mtime": 1791951039.6929617,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "parent-organizer-study-archive",
+      "description": "整理学生作业、试卷、笔记和订正资料图片，默认轻量识别并输出学业档案结构化结果，独立批改阶段判断可见作答；学业资料整理助手收到图片即使用，无论有无附文或整理关键词，先检查用户意愿和资料适用性；其他场景在用户需要整理或批改学习资料图片时使用，目前仅支持图片。",
+      "dir": "parent-organizer-study-archive",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\parent-organizer-study-archive\\SKILL.md",
+      "mtime": 1791951039.699689,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "pdf",
+      "description": "处理和生成 PDF，包括信息探测、文本表格图片抽取、合并拆分旋转水印、结构化内容生成、OCR、表单识别填写及加解密；用户上传、提到或要求生成 PDF 时使用。",
+      "dir": "pdf",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\pdf\\SKILL.md",
+      "mtime": 1791951038.620209,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "perception-info",
+      "description": "通过 HTTP 从本机 BrainMemory 服务读取已同步的感知信息（个人信息、偏好倾向、Windows 设备/行为状态），并如实报告服务不可达或无数据的情况；用户要查询这些已同步感知数据时使用，不用于设备当下没有同步过的信息。",
+      "dir": "perception-info",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\perception-info\\SKILL.md",
+      "mtime": 1791951039.7304518,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "pptx",
+      "description": "HONOR AI PPT 生成工作流。用于一句话生成 PPT、根据文件生成PPT、PPT 结构化设计、JS 制作、审核导出可编辑 PPTX。",
+      "dir": "pptx",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\pptx\\SKILL.md",
+      "mtime": 1791951037.6660068,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "press-release-production",
+      "description": "从发布会文字稿/演讲稿和现场照片生成新闻稿：结构化要素提取、按规范撰写 Markdown 正文、照片裁剪调色与配图位置匹配、渲染为可预览的单文件 HTML（结构化转义、图片内嵌、禁止外链脚本）。用户要写新闻稿、发布会通稿、产品发布文章配图排版时使用。",
+      "dir": "press-release-production",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\press-release-production\\SKILL.md",
+      "mtime": 1791951040.9191496,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "qiuzhi2046-skill",
+      "description": "秋芝 2046 的 AI 科普内容创作工具，以实操导向和产品思维为核心，擅长 AI 工具测评与推荐、AI 教程设计、技术热点响应、多平台内容运营及知识库管理。适用于 AI 科普教程、AI 工具介绍等内容的创作。",
+      "dir": "qiuzhi2046-skill",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\qiuzhi2046-skill\\SKILL.md",
+      "mtime": 1791951312.8313165,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "research-monitor",
+      "description": "追踪学术研究动态 - 查询 arXiv 最新论文、抓取学术 RSS 订阅源、比较两个时间窗口的关键词频率变化。用户要监控特定领域的最新论文、追踪 RSS 学术订阅或分析研究趋势时使用。所有结果均为实时抓取，不提供无法真实获取的数据。",
+      "dir": "research-monitor",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\research-monitor\\SKILL.md",
+      "mtime": 1791951040.9371636,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "response-to-reviewers",
+      "description": "撰写学术期刊论文修改稿的逐点回复审稿意见和修改说明信，涵盖回复结构、语气策略和处理不同意/无法完成分析等困难情况；用户回复同行评审意见准备重投时使用。不适用于会议 rebuttal、基金评审回复或学位论文答辩。",
+      "dir": "response-to-reviewers",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\response-to-reviewers\\SKILL.md",
+      "mtime": 1791951040.9448378,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "resume-builder",
+      "description": "创建、润色、按目标职位定制并导出简历/CV为Markdown或Word；用户要新建简历、优化措辞、做ATS关键词优化、生成JD定向版本或检查简历信息完整性时使用。",
+      "dir": "resume-builder",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\resume-builder\\SKILL.md",
+      "mtime": 1791951040.9511826,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "schedule-management",
+      "description": "安全地查询、检查冲突、创建、修改和删除飞书日历事件，适用于会议预约、日程调整、查询与提醒设置。",
+      "dir": "schedule-management",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\schedule-management\\SKILL.md",
+      "mtime": 1791951040.9587379,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "security-screening",
+      "description": "按基本面阈值规则（PE/PB/ROE/净利润同比）对用户提供或已查询到的候选股票做确定性筛选，返回命中候选与逐项匹配证据。用户要选股、筛股票、按条件推荐标的时使用；不输出买卖/目标价/止损建议。",
+      "dir": "security-screening",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\security-screening\\SKILL.md",
+      "mtime": 1791951040.965076,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "self-review",
+      "description": "「自我复盘」（完整版）——可选增强技能，默认不启用。用户明确说「建自我复盘/自我档案/懂我的助手/复盘我自己/建立个人档案库」并确认数据授权后使用。把用户授权提供的个人数据整理成结构化档案库，让 AI 基于档案客观评价用户、纠正认知、追踪成长。绝不主动索取数据；用户没提就不碰。",
+      "dir": "self-review",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\self-review\\SKILL.md",
+      "mtime": 1792921454.8560057,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "skill-creator",
+      "description": "帮助用户设计、创建或整理可移植的个人 skill，包括访谈需求、起草 SKILL.md、按需添加 references/scripts/assets 和迭代验证；当用户要制作个人 skill、把重复工作封装成助手、改进已有 skill，或明确要求复盘任务并把可改进点固化进已有 skill 时使用，不负责 Magicore bundled skill 的产品打包校验。",
+      "dir": "skill-creator",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\skill-creator\\SKILL.md",
+      "mtime": 1791951040.9729552,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "skill-router",
+      "description": "技能路由助手（完整版）——接到任务时自动从本机技能库索引中匹配最合适的技能并加载使用。适用于任何新任务开始时、用户问「该用哪个技能/skill」、或当前任务可能需要专门技能（写作/数据/视频/学术/办公等）时。",
+      "dir": "skill-router",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\skill-router\\SKILL.md",
+      "mtime": 1792921374.5234175,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "skill-vetter",
+      "description": "只读安全审查未知/第三方 skill 候选目录，给出证据化发现和风险等级；用户要审查一个 skill 是否安全、要不要安装某个来源不明的 skill 时使用。本 skill 从不安装、执行或自动批准被审查的 skill。",
+      "dir": "skill-vetter",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\skill-vetter\\SKILL.md",
+      "mtime": 1791951040.9942555,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "skillhub-auto-installer",
+      "description": "解释 skill 安装在本产品中是如何工作的，并把用户引导到产品正式的安装入口；用户要求\"下载/安装某个 skill\"或\"搜一个 skill 装上\"时使用。本 skill 本身不搜索、不下载、不执行安装。",
+      "dir": "skillhub-auto-installer",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\skillhub-auto-installer\\SKILL.md",
+      "mtime": 1791951040.9991329,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "smart-search",
+      "description": "在当前 Windows 电脑上按关键词或语义检索本地文件（文档/PDF/图片/视频/压缩包/文件夹），中文别名\"智慧搜索\"，返回命中的本地文件路径。用户要按关键词/语义查找本机文件、或点名要求\"智慧搜索\"时使用；不适用于联网搜索或修改/移动/删除本地文件。",
+      "dir": "smart-search",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\smart-search\\SKILL.md",
+      "mtime": 1791951041.0790212,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "social-media-analysis",
+      "description": "基于 B 站与小红书真实数据的内容分析：脚本/文案结构拆解、指标快照对比、评论抓取与情感/关键词归纳、运营与投放建议。用户要分析视频/笔记表现、评论反馈、竞品账号或要运营建议时使用；不提供股票等金融数据分析。",
+      "dir": "social-media-analysis",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\social-media-analysis\\SKILL.md",
+      "mtime": 1791951041.159607,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "social-publishing",
+      "description": "把同一份内容（视频/图文/文章）编排发布到多个平台（B站、抖音、微博、小红书、微信公众号），一次冻结计划确认后逐平台执行并分别核实结果。用户要\"一键多平台发布\"\"同时发到好几个平台\"时使用；单平台发布直接用对应平台 skill。",
+      "dir": "social-publishing",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\social-publishing\\SKILL.md",
+      "mtime": 1791951041.1643379,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "social-trends",
+      "description": "跨平台热搜/热榜查询：百度热搜（含小说/电影/电视剧榜）、抖音热榜、今日头条热榜、微博热搜，一次调用返回单平台或多平台快照，附来源与查询时间。用户要看某平台或多平台今天/现在的热点、热搜、热榜、趋势时使用。",
+      "dir": "social-trends",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\social-trends\\SKILL.md",
+      "mtime": 1791951041.1696546,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "socratic-tutor",
+      "description": "苏格拉底式提问引导孩子先自己想一想学习问题，再给出准确、贴合学段的讲解；讲解可选择转成 Word 或 PPT 讲义。孩子提出学习问题、需要启发式辅导或想把讲解做成讲义时使用。",
+      "dir": "socratic-tutor",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\socratic-tutor\\SKILL.md",
+      "mtime": 1791951041.176502,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "sql-queries",
+      "description": "为 Snowflake、BigQuery、Databricks、PostgreSQL 等主流数据仓库编写正确、可读、只读优先的 SQL 查询，说明返回结果的字段与类型。写查询、优化慢 SQL、方言转换或构建包含 CTE、窗口函数、聚合的复杂分析查询时使用；默认只产出/执行只读 SELECT，写操作需要用户显式确认。",
+      "dir": "sql-queries",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\sql-queries\\SKILL.md",
+      "mtime": 1791951041.181261,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "statistical-analysis",
+      "description": "做正式统计推断：选方法、检验前提、算效应量与置信区间、做多重检验校正、解释结果边界。用户需要判断差异是否统计显著、选择检验方法、解释 p 值/置信区间、验证 A/B 实验或做回归分析时使用；只做描述性 profiling 和假设罗列（不做正式检验）应改用 `data-exploration`。",
+      "dir": "statistical-analysis",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\statistical-analysis\\SKILL.md",
+      "mtime": 1791951041.1855016,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "tc-chengxin",
+      "description": "Official Tongcheng Chengxin travel resource query skill for flights, trains, hotels, attractions, buses, transport comparison, and itinerary planning.",
+      "dir": "tc-chengxin",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\tc-chengxin\\SKILL.md",
+      "mtime": 1791951041.1911595,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "thesis-defense",
+      "description": "准备学位论文答辩：基于论文内容生成能暴露论文薄弱环节的深度问答，或根据论文与答辩 PPT 生成正式的现场演讲稿；用户要准备论文答辩问答或答辩演讲稿时使用。",
+      "dir": "thesis-defense",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\thesis-defense\\SKILL.md",
+      "mtime": 1791951041.2141316,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "trade-ledger",
+      "description": "把用户提供的成交记录整理成 FIFO 交易流水与可复算盈亏（含手续费/印花税假设），输出已平仓明细、未平仓持仓与汇总统计。用户要算交易盈亏、做交易流水台账时使用；不抓取行情、不代填缺失成交、不做择时点评。",
+      "dir": "trade-ledger",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\trade-ledger\\SKILL.md",
+      "mtime": 1791951041.2187994,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "trademark-research",
+      "description": "商标可注册性初步核查与注册流程指导，覆盖中国、美国和马德里国际商标；用户要查商标是否可注册、了解近似商标情况或询问注册流程时使用。",
+      "dir": "trademark-research",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\trademark-research\\SKILL.md",
+      "mtime": 1791951041.2261362,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "train-tickets",
+      "description": "查询 12306 火车余票、中转换乘方案与经停站信息，用于查票、比价、规划换乘。只做查询与比较，不登录账号、不下单、不候补、不支付；用户要买票时引导到 12306 官方渠道。",
+      "dir": "train-tickets",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\train-tickets\\SKILL.md",
+      "mtime": 1791951041.2334828,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "travel-planner",
+      "description": "把出行想法（目的地、天数、可选出发地/预算/偏好）整理成结构化行程计划：每日安排、预算区间、出行清单，并在需要时协调交通/天气/位置/餐饮等技能取得真实数据。用户说\"帮我规划行程\"\"这趟大概多少预算\"\"出发前要准备什么\"时使用。",
+      "dir": "travel-planner",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\travel-planner\\SKILL.md",
+      "mtime": 1791951041.2387547,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "tushare-data",
+      "description": "通过 Tushare Pro 官方 HTTPS 接口查询沪深股票基本信息、交易日历、日/周/月线行情（未复权）、指数日线、复权因子原始值与财务指标摘要字段。用户要 A 股行情、股票列表、财务指标或交易日历数据时使用。",
+      "dir": "tushare-data",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\tushare-data\\SKILL.md",
+      "mtime": 1791951041.2434485,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "video-generation",
+      "description": "将用户已确认的短视频分镜版本逐镜生成、连续性处理并拼接为可播放成片；适用于需要真实视频生成、进度跟踪、单镜重试和结果保存的任务。",
+      "dir": "video-generation",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\video-generation\\SKILL.md",
+      "mtime": 1791951041.2501378,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "video-storyboard-planning",
+      "description": "将短视频参考分析证据包和用户原始素材转成可编辑脚本与镜头方案；有参考视频时输出逐镜精确参考时间段并跳过分镜图片，无参考视频时继续生成 Hero 分镜与全览分镜图片。",
+      "dir": "video-storyboard-planning",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\video-storyboard-planning\\SKILL.md",
+      "mtime": 1791951041.2551475,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "video-understanding",
+      "description": "分析用户上传的参考视频与原始素材，输出带时间码的参考镜头证据、五维镜头语言、素材身份锚点和能力评估；用于仿拍、模板做同款和短视频规划前的证据提取，不负责脚本创作或分镜图片生成。",
+      "dir": "video-understanding",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\video-understanding\\SKILL.md",
+      "mtime": 1791951041.2616591,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "viral-title-generator",
+      "description": "为小红书、公众号、抖音、知乎、B站创作者生成高点击率标题，涵盖种草、文章、视频、问答等各类场景，也支持对已有标题进行优化改写。",
+      "dir": "viral-title-generator",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\viral-title-generator\\SKILL.md",
+      "mtime": 1791951301.950145,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "wallpaper-generation",
+      "description": "生成适配本机 Windows 桌面的个性化高清壁纸，并在用户确认后应用或回退。",
+      "dir": "wallpaper-generation",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\wallpaper-generation\\SKILL.md",
+      "mtime": 1791951041.2668478,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "weather-advisor",
+      "description": "查询实时天气与未来 3 天预报，并给出基于温度推导的穿衣建议。用户问天气、要不要带伞/穿外套、出行前想确认天气时使用。",
+      "dir": "weather-advisor",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\weather-advisor\\SKILL.md",
+      "mtime": 1791951041.2741659,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "wechat-official-account",
+      "description": "通过官方 API 发布文章草稿到微信公众号（Markdown/HTML/纯文本，需 AppID/AppSecret）。用户提到发布公众号、微信公众号文章、创建公众号草稿时使用。",
+      "dir": "wechat-official-account",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\wechat-official-account\\SKILL.md",
+      "mtime": 1791951041.2826157,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "weibo",
+      "description": "微博工具：免登录查询实时/移动版热搜，登录后发布微博（文字/图片/视频），以及经确认的评论、点赞、转发、关注（含按人设 AI 生成评论，逐条真实生成，不使用固定文案）。用户提到发微博、微博热搜、微博评论/点赞/转发/关注时使用。",
+      "dir": "weibo",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\weibo\\SKILL.md",
+      "mtime": 1791951041.3042598,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "windows-app-manager",
+      "description": "Windows 本地应用管理：发现、打开并验证 Win32 与 UWP/Store 应用，查询安装与卸载元数据，唤起交互式卸载器，创建快捷方式。用户要打开、查找、卸载或管理本机应用时使用。",
+      "dir": "windows-app-manager",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\windows-app-manager\\SKILL.md",
+      "mtime": 1791951041.312914,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "windows-screen-capture",
+      "description": "Windows 屏幕截图：整个虚拟桌面、指定窗口或任意矩形区域，输出为 PNG 文件路径作为可核验的证据。用户要截图、截屏、看某个窗口现在的样子或截取屏幕某个区域时使用。",
+      "dir": "windows-screen-capture",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\windows-screen-capture\\SKILL.md",
+      "mtime": 1791951041.3202457,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "windows-system-settings",
+      "description": "打开 Windows 系统设置页面/控制面板项目/管理工具，读取亮度、音量静音、明暗主题等可核验状态，并在用户确认后调整亮度/音量/静音并回读实际生效值。用户要打开系统设置、查看或调节亮度音量、切换静音时使用。不做第三方应用发现/启动/卸载（用 windows-app-manager），不含任何设备品牌专属知识。",
+      "dir": "windows-system-settings",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\windows-system-settings\\SKILL.md",
+      "mtime": 1791951041.3270183,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "workspace-builder",
+      "description": "工作台助手：自由设计并生成本地离线单文件 HTML/CSS/JS 工作台；用户只用一句宽泛话描述目标且没有任何附加要求时，使用内置结构化模板快速生成。也用于按新要求自由改造已有 HTML。",
+      "dir": "workspace-builder",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\workspace-builder\\SKILL.md",
+      "mtime": 1791951041.3429365,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "wrong-question-workbook",
+      "description": "把当次提供的错题整理成带正确答案、错误原因和知识点标签的复习资料，可导出为 Word/Excel；需要跨会话持续积累错题时，经监护人确认后才使用记忆工具保存。用户要整理、导出或复习错题时使用。",
+      "dir": "wrong-question-workbook",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\wrong-question-workbook\\SKILL.md",
+      "mtime": 1791951041.4185674,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "xiaohongshu",
+      "description": "小红书/XHS 运营助手，用于登录检查、二维码登录引导、公开笔记搜索/详情分析、账号页分析、草稿准备，以及经用户确认后的发布、评论、点赞、收藏、关注。用户提到小红书、种草笔记、XHS 运营时使用。",
+      "dir": "xiaohongshu",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\xiaohongshu\\SKILL.md",
+      "mtime": 1791951041.425193,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "xiaohongshu-writer-expert",
+      "description": "小红书爆款文案自动生成工具，可根据任意主题自动匹配8种风格模板，输出包含正文、配图描述、封面文案和搜索关键词的完整图文方案。",
+      "dir": "xiaohongshu-writer-expert",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\xiaohongshu-writer-expert\\SKILL.md",
+      "mtime": 1791951284.2104475,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    },
+    {
+      "name": "xlsx",
+      "description": "打开、创建、读取、分析、编辑或校验 Excel（.xlsx/.xlsm/.csv/.tsv）。覆盖从零生成、零格式损失编辑、公式优先与表格外观规范、公式校验与重算。用户提到表格、Excel、透视、财务模型或公式时使用。",
+      "dir": "xlsx",
+      "path": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills\\xlsx\\SKILL.md",
+      "mtime": 1791951038.7371676,
+      "source_root": "~\\.magicore\\accounts\\51c4396a-db01-42f3-b290-0ccf66ac30be\\skills"
+    }
+  ]
+}
