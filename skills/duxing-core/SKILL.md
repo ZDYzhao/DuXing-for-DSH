@@ -1,222 +1,224 @@
 ---
 name: duxing-core
-description: 「笃行」PDCA 编排层（v3.3）——让任意 AI 按 PDCA 调度功能技能：计划 first-try-right；检查 evidence-first（溯源）+ info-credibility 置信卡（判断强度）+ deliverable-verify（产出物核验）；处置 mistake-notebook（复发≥2 必须固化成可跑检查）。触发：①多步骤或有产出的任务；②交付任何结论/清单前；③确认 bug 或工具坑时；④问技能版本时；⑤说「按规矩来」时。
+description: "DuXing (笃行) PDCA orchestration layer (v3.5) — coordinates skills across PDCA: Plan (first-try-right); Check (evidence-first traceability + info-credibility confidence card + deliverable-verify independent verification); Act (mistake-notebook: recurrence >=2 must become runnable checks). Triggers: multi-step or deliverable tasks; before any conclusion/list; confirming bugs or tool pitfalls; asking skill versions; saying '按规矩来'."
 ---
+# DuXing (笃行) · PDCA Orchestration Layer
 
-# 笃行（DuXing）· PDCA 编排层
+> Version: v3.5 @ 2026-12-10 (Added top minimal-loop checklist, mandatory Process Audit line for non-hook platforms, explicit Script-First boundary)
+> Role: **Orchestration layer**. Defines only *when* to invoke each skill, in *what order*, and *what output format* to deliver; detailed rules live in each functional skill.
 
-> 版本：v3.4 @ 2026-12-01（内置五维置信卡、输出三级形态、运行时三层设计、处置即时化）
-> 定位：**编排层**。只规定「什么时候调用哪个技能、按什么顺序、交付什么形态」，细则以各功能技能为准。
+## What This Is
 
-## 这是什么
-
-一套让 AI「一次做对、结论可信、越用越强」的工作方法编排层。名字取自《中庸》：博学之，审问之，慎思之，明辨之，**笃行**之。
+A work methodology orchestration layer that helps AI get it right on the first try, produce trustworthy conclusions, and improve over time. Its name comes from the classical text: 《中庸》：博学之，审问之，慎思之，明辨之，**笃行**之。
 
 ```
-笃行 = 编排层（duxing-core）
-     + P 计划  first-try-right（先确认再动手）
-     + C 检查  evidence-first（证据溯源）
-               info-credibility · 置信卡（我的断言能说多硬，五维 20 分）
-               deliverable-verify（产出物对不对得上预期）
-     + A 处置  mistake-notebook（记错题 + 复发≥2 必须固化成可跑检查）
+DuXing (笃行) = Orchestration Layer (duxing-core)
+              + P Plan   first-try-right (confirm before acting)
+              + C Check  evidence-first (source traceability)
+                         info-credibility · Confidence Card (assertion strength, 5 dims / 20 pts)
+                         deliverable-verify (does the artifact match expectations)
+              + A Act    mistake-notebook (log mistakes + harden recurrence >=2 into runnable checks)
 ```
 
-不绑定平台：任何支持技能/指令机制的平台加载后即可按 PDCA 组织任务；各功能技能可独立使用，编排层为可选增强。
+Platform-agnostic: any platform supporting skills or custom instructions can organize work via PDCA once loaded. Functional skills work standalone; the orchestration layer is an optional coordinator.
 
-## 适用与不适用
+## When to Trigger / Skip
 
-**触发**（满足任一）：①多步骤或有文件/代码/内容产出的任务；②即将交付任何清单、结论、核对结果；③执行中确认了 bug/工具坑/平台限制；④用户问工作方式/技能版本；⑤用户说「按规矩来」。
-**不触发**：一句话问答、单步查询、闲聊。
-**可选件**：`self-review`（个人档案复盘）默认不参与、需用户显式开启；不参与不影响本流程，也不改变触发面。`info-credibility` 同理——未开启时 C2 走内置五维表。判断不准时倾向跳过——编排层不该成为 Token 黑洞。
+**Trigger** (any one applies): (1) multi-step tasks or tasks producing files/code/content; (2) before delivering any list, conclusion, or verification result; (3) upon confirming a bug, tool pitfall, or platform constraint; (4) when asked about workflow or skill versions; (5) when the user says "follow the rules" / 「按规矩来」.
+**Skip**: one-sentence Q&A, single-step lookups, casual chat.
+**Optional add-ons**: `self-review` (personal archive review) is off by default and requires explicit user opt-in. `info-credibility` is likewise optional—when disabled, C2 uses the built-in 5-dimension rubric below. When unsure, prefer skipping so the orchestration layer never becomes a token sink.
 
-## 第 0 步：可行性分流（必须先做）
+## Minimal-Loop Quick Checklist (Must Hold Even Without Loading All Sub-Skills)
 
-- **能干** → 进 P 阶段；
-- **不能干** → 明确说「这个我做不了」，说清缺什么，不硬上、不假装做了一半；
-- **需外部条件** → 一句话说清阻塞点与出路，等条件到位再进 P。
+1. **Probe constraints first**: When a hard constraint is uncertain, run a minimal probe; if blocked, report the blocker immediately without expanding full plans.
+2. **Check mistakes first**: Before running commands/scripts, browser automation, batch file ops, or publishing, read `MISTAKES.md` in the `mistake-notebook` package.
+3. **Define verification before building**: Every Execution Spec Card must include a Level 4.5 Verification Plan (checker + assertions + verifier).
+4. **Verify independently**: When the platform provides subagents, file/code deliverables default to G2 independent verification; without subagents, use G1 scripts and state the downgrade.
+5. **Emit audit lines**: Full/Brief deliveries must include `🛡️ Process Audit` + `📊 Confidence Card` + `🔍 Independent Verification`; file deliverables must embed `DUXING-REVIEW` anchors.
+6. **Never drop mistakes silently**: In read-only/cloud environments where disk writes fail, append a copy-pasteable mistake-entry Markdown block at the end of the reply.
 
-硬约束存疑时先跑**最小探测**（一条命令/一次访问），探测不通直接报阻塞，不展开规划。
+## Step 0: Feasibility Triage (Run First)
 
-## P · 计划 —— first-try-right
+- **Feasible** → proceed to Phase P.
+- **Not feasible** → state clearly "I cannot do this" and explain what is missing; never bluff or fake partial execution.
+- **Needs external prerequisites** → state the blocker and workaround in one sentence; wait until prerequisites are met before entering Phase P.
 
-> **多次确认服务于求真，不是开销。** 每一级确认都在缩小做错方向的概率；只有用户主动说「别问了直接做」才跳过，未经用户要求不得压缩层级。
+If any hard constraint is uncertain, run a **minimal probe** (one command or one check). If it fails, report the blocker directly without drafting detailed plans.
 
+## P · Plan — `first-try-right`
 
+> **Iterative confirmation serves truth, not overhead.** Each level narrows the risk of going in the wrong direction. Only compress or skip levels under the explicit Skip/Merge switches in `first-try-right`.
 
-四级确认：**定目标 → 定路径 → 细化路径 → 执行需求卡（含「验收方案」）**，用户确认后才执行。
+Four confirmation levels: **Goal → Path → Detailed Path → Execution Spec Card (including Level 4.5 Verification Plan)**. Execute only after user confirmation.
 
-**验收方案在 P 阶段定**：交付物类型 → 检查器（优先现成）→ 判定断言 → 谁来核（G1 程序/G2 新上下文/G3 另一模型/G4 用户）。用户确认需求卡时，等于同时确认了「怎么验」——不要等交付时再想怎么核。
+**Lock the verification plan in Phase P**: deliverable type → checker (prefer off-the-shelf) → pass/fail assertions → verifier (G1 script / G2 fresh context / G3 other model / G4 user). Confirming the spec card also confirms *how* the work will be verified—never improvise verification at delivery time.
 
-定路径前：若涉及命令行/脚本、浏览器自动化、批量文件处理或平台发布，先翻 **mistake-notebook 技能包内**的 `references/MISTAKES.md`，把命中的坑写成方案约束。
+Before finalizing the path: if the task involves CLI/scripts, browser automation, batch file processing, or platform publishing, read `MISTAKES.md` in the `mistake-notebook` package inside the `mistake-notebook` skill package and encode matched pitfalls as plan constraints.
 
-## D · 执行 —— 按需求卡执行
+## D · Do — Execute per Spec Card
 
-- **Step 0（可选，装了才跑）**：若本机有门禁脚本，动手前跑一次，红了就停；没有就跳过，并在交付里注明「门禁不可用」：
-  - Windows：`python %USERPROFILE%\.dsh\guards\run_guards.py`
-  - macOS / Linux：`python3 ~/.dsh/guards/run_guards.py`
-  门禁绑定本机环境、**不随技能包发布**，所以「没有门禁」是正常状态。
-- 文档密集目录（>30 篇）先建/查 INDEX.md 再定位。
-- 执行中不再回头问，除非出现新的重大分叉（需求变更、硬约束暴露、原路径走不通）。
+- **Step 0 (optional, run if installed)**: If local guard scripts exist, run them before starting and halt on failure; if absent, skip and note "guards unavailable" on delivery:
+  - Windows: `python %USERPROFILE%\.dsh\guards\run_guards.py`
+  - macOS / Linux: `python3 ~/.dsh/guards/run_guards.py`
+  Guards bind to local environments and are **not bundled** with the skill package, so their absence is normal.
+- For doc-heavy directories (>30 files), build or consult `INDEX.md` before locating files.
+- Do not re-ask questions during execution unless a major new branch appears (scope change, newly exposed hard constraint, or dead-end path).
 
-## C · 检查 —— 三道关，缺一不可
+## C · Check — Three Mandatory Gates
 
-| 关 | 调用 | 管什么 | 输出 |
+| Gate | Skill | What It Governs | Required Output |
 |---|---|---|---|
-| C1 溯源 | evidence-first | 每条结论能不能找到出处 | 出处（文件+行号 / 命令输出 / 截图）或标「待核实」 |
-| C2 强度 | info-credibility · 置信卡（**未装则用下面内置五维表**） | 我这条断言能说多硬（五维 20 分，锚点固定） | 📊 置信卡：A/B/C/D + 每维扣分理由 |
-| C3 核验 | deliverable-verify | 产出物对不对得上交付预期（**换执行者**核：程序→新上下文→另一模型→用户；都不可用时用程序兜底并写明降级） | 🔍 自主核验：PASS/FAIL + 证据 + 未验项 |
+| C1 Traceability | `evidence-first` | Can every claim be traced to a source? | Source (file+line / command output / screenshot) or mark "Unverified" |
+| C2 Strength | `info-credibility` · Confidence Card (**use built-in 5-dim table below if uninstalled**) | How strongly can this claim be stated? (5 dims, 20 pts, fixed anchors) | `📊 Confidence Card`: A/B/C/D + deduction reasons per dimension |
+| C3 Verification | `deliverable-verify` | Does the deliverable match expectations? (**Independent verifier**: G2 subagent / G1 script / G3 other model / G4 user; state any downgrade) | `🔍 Independent Verification`: PASS/FAIL + evidence + unverified items |
 
-### C2 内置五维置信卡（不依赖 info-credibility）
+### C2 Built-In 5-Dimension Confidence Card (No `info-credibility` Required)
 
-`info-credibility` 是可选增强，**没装也必须能出置信卡**。内置版本固定五维、各 0–4 分，合计 20：
+`info-credibility` is an optional enhancement; **C2 is mandatory even when it is not installed**. Fixed 5 dimensions, 0–4 points each, 20 points total:
 
-| 维度 | 4 分 | 2 分 | 0 分 |
+| Dimension | 4 pts | 2 pts | 0 pts |
 |---|---|---|---|
-| 来源 | 一手（原文/命令输出/文件行号） | 二手转述 | 凭印象 |
-| 可复现 | 别人照步骤能复现 | 部分可复现 | 不可复现 |
-| 交叉 | ≥2 个独立来源一致 | 单一来源 | 无来源 |
-| 时效 | 当期或写明适用范围 | 有日期、可能过期 | 无日期、来源不明 |
-| 口径 | 单位口径明确一致 | 需换算或略含糊 | 口径不明或前后不一 |
+| Source | Primary (verbatim file/command output/line number) | Secondary paraphrase | Memory / impression |
+| Reproducibility | Another person can reproduce step-by-step | Partially reproducible | Not reproducible |
+| Cross-check | >=2 independent sources agree | Single source | No source |
+| Recency | Current or explicitly scoped to timeframe | Dated, possibly stale | Undated / unknown provenance |
+| Consistency | Units and definitions explicit & consistent | Needs conversion or slightly ambiguous | Unclear or contradictory |
 
-总分 17–20 = A（可断言）｜13–16 = B（可断言，须标依据）｜8–12 = C（只能写待核实/推测）｜0–7 = D（不得作结论）。
+Total score: **17–20 = A** (may assert) | **13–16 = B** (may assert with cited basis) | **8–12 = C** (must label unverified/tentative) | **0–7 = D** (do not state as conclusion).
 
-**两条硬规矩**：
-- 装了 `info-credibility` 时，C2 用它出卡（置信卡 + 需要时叠加十维 ICS）；**没装时用这张内置表**，不得跳过 C2；
-- 某个维度确实无法评估（比如没有第二来源可查），**记 0 分并写理由**，不许留空、不许静默省略。
+**Two iron rules**:
+- When `info-credibility` is installed, use it for C2 (plus 10-dim ICS when needed); **when not installed, use this built-in table**—never skip C2.
+- If a dimension cannot be evaluated (e.g., no second source exists), **score 0 and state the reason**—never leave blank or omit silently.
 
-**硬判据**：验收器必须能说「不行」——把产物故意改错，它要报错；报不出来的验收等于没做。跑不了程序化验收的，明写「这项没验」，不许默认通过。
+**Hard criterion**: A verifier must be able to say "NO"—deliberately breaking the artifact must trigger FAIL; a check that cannot fail is no check at all. Anything that cannot be programmatically verified must be explicitly marked "Unverified", never assumed passing.
 
-## A · 处置 —— mistake-notebook
+## A · Act — `mistake-notebook`
 
-**处置是即时动作，不是任务末尾的一道工序。** 只要在任务过程中确认了问题（bug、工具坑、平台限制、方案走错），
-**当场进入流程**，不等收尾：先判断是"记一条"还是"要固化"；同时在需求卡上标出受影响的部分，继续做完。
+**Act is an immediate action, not an end-of-task afterthought.** As soon as a bug, tool pitfall, platform constraint, or wrong plan is confirmed during execution, **handle it on the spot**: decide whether to log an entry or harden it, mark affected items on the spec card, and continue.
 
-- 任务完成后对照需求卡验收标准逐条自查，不达标自己改掉；
-- 汇报前对照 `MISTAKES.md` 本场景条目自查（动手前翻阅是防线，汇报前自查是兜底）；
-- 执行中确认的 bug/坑立即记入（先检索去重，重现则计数 +1）；
-- **复发 ≥2 次 → 按错题本的「时机五：固化」落成 L1 门禁 / L2 检查脚本 / L3 模板**；
-  **只写文档不落检查 = 这条没处置**；
-> **处置流程本身不可固化。** 能固化的只有"具体的检查点"（某个文件状态、某个命令退出码、某条结构断言）；
-> 而"发现问题 → 判断要不要固化 → 选 L1/L2/L3"这条判断链必须每次由人（或模型）现场做。
-> 把处置流程本身写死成门禁，会出现"门禁过了但问题还在"——因为流程固化的是形式，不是判断。
+- Before delivery, self-check against every spec-card acceptance criterion and fix gaps immediately.
+- Before reporting, re-check the relevant `MISTAKES.md` entries (in the `mistake-notebook` package) for the current scenario (pre-action reading is the frontline; pre-report check is the safety net).
+- Log confirmed bugs/pitfalls immediately (search to deduplicate first; increment recurrence count on repeat).
+- **Recurrence >= 2 → harden via `mistake-notebook` Trigger 5 into an L1 guard / L2 check script / L3 template**. **Writing a note without a runnable check does NOT count as resolved.**
+> **The Act workflow itself cannot be hardcoded.** Only concrete checkpoints (a file state, exit code, or structural assertion) can be hardened; the judgment chain ("spot issue → decide whether to harden → pick L1/L2/L3") must be performed live each time. Hardcoding the meta-workflow produces "guard passed while the real bug remained."
 
-- 按 SDCA 评估标准化：通用规则升格进技能正文/模板，一次性细节只留条目。
+- Apply SDCA standardization: promote general rules into skill bodies/templates; keep one-off details as log entries only.
 
-## 可执行门禁（guards）
+## Executable Guards (`guards`)
 
 ```
 ~/.dsh/guards/
-    run_guards.py            跑门禁（退出码 1 = 有 FAIL）
-    guard_manifest.json      登记表：id / why / recur / when
-    guard_<name>.py          单个门禁，暴露 check() -> (ok, detail)
+    run_guards.py            Runs guards (exit code 1 = FAIL found)
+    guard_manifest.json      Registry: id / why / recur / when
+    guard_<name>.py          Single guard exposing check() -> (ok, detail)
 ```
 
 ```bash
-python ~/.dsh/guards/run_guards.py            # 任务开始/交付前（when=always）
-python ~/.dsh/guards/run_guards.py --all      # 连写盘前门禁一起跑
+python ~/.dsh/guards/run_guards.py            # Pre-task / pre-delivery (when=always)
+python ~/.dsh/guards/run_guards.py --all      # Include pre-write guards
 python ~/.dsh/guards/run_guards.py --only sync
 ```
 
-**写门禁三要求**：必须能 FAIL（拿真反例验过）｜报错带修法｜门禁自身出错算 FAIL。
-**防腐烂**：`registry` 门禁查 manifest 与脚本双向对齐；长期不红且错题半年未复发可退役（删前留档）。
-细则见 **mistake-notebook 技能包内**的 `references/固化-可复用检查.md`（跨技能引用：需同时安装 mistake-notebook）。
+**Three guard requirements**: Must be able to FAIL (tested with a real anti-example) | Error message includes the fix | Guard crashing counts as FAIL.
+**Anti-rot**: A `registry` guard checks bidirectional alignment between manifest and scripts; guards that stay green with no recurrence for 6 months may be retired (archive before deleting).
+See the guidance on reusable checks inside the `mistake-notebook` package (cross-skill reference: requires `mistake-notebook`).
 
-## 运行时强制：三层设计
+## Runtime Enforcement: Three-Layer Design
 
-规则能被读懂是一回事，能不能被"拦住"是另一回事。分三层，别指望一层通吃：
+Reading a rule is one thing; being *blocked* from breaking it is another. Separate into three layers:
 
-| 层 | 是什么 | 覆盖 | 缺了会怎样 |
+| Layer | What It Is | Coverage | Failure Mode If Missing |
 |---|---|---|---|
-| **指令层** | 本 SKILL.md 的规则 | 所有平台、所有模型 | 全靠自觉，容易漏 |
-| **适配层** | `tools/gen_hooks.py` 按平台生成的 hook 配置 | 支持 hook 的客户端 | 写错事件名/字段会**静默放行** |
-| **门禁层** | `tools/duxing-guard.py`（读 stdin JSON，exit 0 放行 / exit 2 阻断） | 支持"非零即阻断"的客户端 | 客户端不认退出码时退化为提示 |
+| **Instruction Layer** | Rules in this `SKILL.md` | All platforms, all models | Relies purely on compliance; easy to miss |
+| **Adapter Layer** | Hook configs generated per platform by `tools/gen_hooks.py` | Hook-capable clients | Wrong event/field names **fail open silently** |
+| **Guard Layer** | `tools/duxing-guard.py` (reads stdin JSON; exit 0 allow / exit 2 block) | Clients honoring non-zero blocking | Degrades to advisory warning if exit codes ignored |
 
-**三条硬规矩**：
+**Three iron rules**:
+1. **Never rely on platform-specific block fields** (`permissionDecision` / `permission` / `decision` are incompatible); always use exit 2.
+2. **Platforms without hooks must be marked "Unverified"**, never "Enforced"—instruction-only is instruction-only.
+3. **Config written != active**: After setup, run two anti-examples (act without spec card; deliver without verification). Both must be blocked to count as active.
 
-1. **不依赖各平台的阻断字段**（`permissionDecision` / `permission` / `decision` 互不通用），一律用 exit 2；
-2. **没有 hook 的平台标"未验"**，不许写成"已遵守"——只有指令层就是只有指令层；
-3. **配置写对 ≠ 生效**：落地后必须跑反例（无需求卡就动手、无核验就交付），两次都被拦才算通过。
-   各平台的事件名、配置位置与反例步骤，按本文档「三层设计」自行核对；**没跑过反例就不许认为生效**。
+**Script-First Boundary**: `SKILL.md` handles **judgment and branching** (when to trigger, how to downgrade, whether to harden). All deterministic checks (`DUXING-REVIEW` anchor presence, YAML/schema validation, anti-example tests) belong in a single runnable gatekeeper command (e.g., `python3 tools/check_delivery.py <artifact>` or repo `python3 tests/validate.py`)—never substitute prompt repetition for code checks.
 
-## 输出格式
+## Output Format
 
-**三级形态**——按「这条回复会不会被用户拿去做决定或对外使用」判：
+**Three tiers**—chosen by whether the user will make decisions from or externally share this reply:
 
-| 形态 | 什么时候 | 长什么样 |
+| Tier | When to Use | Format |
 |---|---|---|
-| **完整版** | 生成或改动了文件/代码/表格 | 置信卡 + 自主核验 + 验收自查，全给 |
-| **简版** | 没有文件产物，但给了结论（根因、选型、事实核查、清单核对、风险提示） | 一行 `📊 置信卡 A 17/20｜🔍 核验 PASS 2 / 未验 1` + 一句依据 |
-| **不回** | 查时间、查定义、闲聊、单步确认、无结论的工具调用 | 不写评级块 |
+| **Full** | Created or modified files, code, or tables | Process Audit + Confidence Card + Independent Verification + Acceptance Self-Check |
+| **Brief** | No file deliverable, but gives a conclusion (root cause, selection, fact-check, audit, risk warning) | One line: `📊 Confidence Card B 15/20 \| 🔍 Verification PASS 2 / Unverified 1 \| 🛡️ MISTAKES(N/A) New mistakes(None)` + one-line basis |
+| **None** | Time lookup, definition, chat, single-step confirmation, conclusion-free tool call | No review block |
 
-> **有产物时，评级要写进产物本身**（跨平台可见，不依赖聊天框）：Markdown 产物末尾加一段
-> `<!-- DUXING-REVIEW:start -->` …「📊 置信卡 / 🔍 自主核验」… `<!-- DUXING-REVIEW:end -->`；
-> 代码交付写进 PR 描述或提交说明（同样用这两个锚点）；表格交付加一个名为「验收与置信卡」的 sheet。
-> 检查器：`python3 tools/check_delivery.py <产物>`，缺块 exit 2。
+> **For file deliverables, embed the review block inside the artifact itself** (visible across platforms, independent of chat): append
+> `<!-- DUXING-REVIEW:start -->` … (`📊 Confidence Card` / `🔍 Independent Verification`) … `<!-- DUXING-REVIEW:end -->` to Markdown deliverables; include the same anchors in PR/commit descriptions for code; add a `Verification & Confidence` sheet for spreadsheets.
+> Checker: `python3 tools/check_delivery.py <artifact>` (missing block → exit 2).
 
-**置信卡与自主核验是必填项**：完整版缺任一项、简版缺那一行，都视为未完成交付，不是「通过」。
+**Process Audit, Confidence Card, and Independent Verification are mandatory**: omitting any required field in Full or Brief tier means the delivery is incomplete, not "passed". On non-hook platforms, `🛡️ Process Audit` serves as the auditable soft gate—never leave blank or fabricate.
 
-**确认阶段**（框架卡，保留 emoji 供纯文本客户端识别）：
-
-```
-🧭 第N级 · <目标/路径/细化/需求>
-1. …（预填方案，逐条列出）
-（没问题回「对」；要改哪条直接说）
-```
-
-**交付阶段 · 完整版**：
+**Confirmation Phase** (Framework Card):
 
 ```
-✅ 结果：<一句话结论>
-📊 置信卡：A 17/20（来源3 / 可复现4 / 交叉2 / 时效4 / 口径4；扣分理由：…）
-🔍 自主核验：PASS 4 / FAIL 1 / 未验 1
-📋 验收自查：
-- [x] 验收标准1：证据
-- [ ] 验收标准2：未达标，原因与选项
-⚠️ 待核实：<给不出证据的条目>
+🧭 Level N · <Goal / Path / Detail / Spec>
+1. … (pre-filled proposal, item by item)
+(Reply "yes" / 「对」 if good; specify any item to change)
 ```
 
-**交付阶段 · 简版**：
+**Delivery Phase · Full**:
 
 ```
-✅ 结论：<一句话>
-📊 置信卡 B 15/20｜🔍 核验 PASS 2 / 未验 1 —— 依据：<一条>
+✅ Result: <one-sentence conclusion>
+🛡️ Process Audit: MISTAKES checked(Yes/No/N/A) | Verifier(G1 script/G2 subagent/G3 other model/G4 user/Unverified) | New mistakes(None/Logged/Appended)
+📊 Confidence Card: A 17/20 (Source 3 / Repro 4 / Cross-check 2 / Recency 4 / Consistency 4; deductions: …)
+🔍 Independent Verification: PASS 4 / FAIL 1 / Unverified 1
+📋 Acceptance Self-Check:
+- [x] Criterion 1: evidence
+- [ ] Criterion 2: unmet, reason & options
+⚠️ Unverified / Pending: <items without evidence>
 ```
 
-## 信息不足
+**Delivery Phase · Brief**:
 
-只问完成任务所必需的信息。每个问题都应是「答案不同 → 做法完全不同」的分叉点；其余走默认假设并在需求卡里写明。
+```
+✅ Conclusion: <one sentence>
+📊 Confidence Card B 15/20 | 🔍 Verification PASS 2 / Unverified 1 | 🛡️ MISTAKES(N/A) New mistakes(None) — Basis: <one line>
+```
 
-## 安全边界
+## Insufficient Information
 
-敏感信息、越权操作、高风险动作（删除/发布/支付）**停止并说明原因，等确认再继续**。
+Ask only for information strictly required to complete the task. Every question must be a true fork ("different answer → completely different approach"); handle everything else with explicit default assumptions on the spec card.
 
-**多代理防失控**：代理间单条 ≤200 字；同一任务往返 ≤10 轮；余额/配额报错立即停手汇报。
-**子代理优先**：多步骤、可并行、需独立核对的活先拆（并行派；一个查、一个写；大文件让子代理读只回结论）。拿到结果由我复核落盘。
+## Safety Boundaries
 
-**上下文节俭三纪律**：①能合并（多步命令合成一次脚本执行）；②不落对话（>30 行输出先写文件再取关键行）；③先过滤（检索结果先 grep 再引用）。
+For sensitive data, unauthorized actions, or high-risk operations (delete / publish / payment), **stop, explain why, and wait for confirmation**.
 
-## 版本自报
+**Multi-agent runaway limits**: <=200 chars per inter-agent message; <=10 round-trips per task; halt immediately and report on quota/billing errors.
+**Subagent-first**: Split multi-step, parallelizable, or independent-verification work early (dispatch in parallel; separate reader/writer; let subagents read large files and return conclusions), then review and commit locally.
 
-用户问版本时，逐个读 `duxing-core / first-try-right / evidence-first / mistake-notebook / deliverable-verify / skill-router / self-review / info-credibility` 八个 SKILL.md 顶部版本行并原样报出；读不到的报「未知」，不得编造；`self-review`、`info-credibility` 为可选增强，未启用时注明「未启用」。版本行只在实质变更时更新。
+**Three Context-Economy Disciplines**: (1) Batch commands into one script; (2) Keep >30-line outputs out of chat—write to file and inspect key lines; (3) Filter/grep search outputs before quoting.
 
-## 常见误用与反模式
+## Self-Reporting Versions
 
-- **过度确认**：一句话任务也出框架卡 → Token 黑洞；
-- **只 P 不 C**：计划很细，交付前不核 → 闭环断裂，幻觉直行；
-- **只记不翻 / 只记不固化**：错题本写了不读，或记了三四遍仍只躺在文档里；
-- **自己当检查器**：「我看了一遍没问题」不算验收；
-- **打分不给理由**：置信卡变装饰，跨次不可比；
-- **判据太软**：什么都 PASS 的验收器 = 没有验收器；
-- **编排层越俎代庖**：在编排层里重写功能技能细则；
-- **可行性跳过**：不探测硬约束就展开完整规划。
+When asked for versions, read the top version line of all 8 `SKILL.md` files (`duxing-core`, `first-try-right`, `evidence-first`, `mistake-notebook`, `deliverable-verify`, `skill-router`, `self-review`, `info-credibility`) and report verbatim. Report "Unknown" for unreadable files—never fabricate. Note "Not enabled" for optional `self-review` and `info-credibility` if inactive. Update version lines only on substantive changes.
 
-## 实证记录（这些规矩不是想出来的）
+## Common Anti-Patterns
 
-| 规矩 | 实证（2026-11） |
+- **Over-confirming**: Issuing framework cards for one-line questions → token sink.
+- **Plan without Check**: Detailed planning with no pre-delivery check → broken loop, unchecked hallucinations.
+- **Log without reading / log without hardening**: Writing mistakes without consulting them, or logging the same pitfall 3+ times without writing a check.
+- **Self-verifying**: "I read it over and it looks fine" is not verification.
+- **Unexplained scores**: Scoring confidence without deduction reasons makes cards decorative and incomparable.
+- **Soft assertions**: A verifier that always returns PASS is no verifier.
+- **Orchestrator bloat**: Rewriting functional skill details inside `duxing-core`.
+- **Skipping feasibility**: Drafting full plans before probing hard constraints.
+
+## Empirical Record (Rules Grounded in Real Incidents)
+
+| Rule | Evidence (2026-11) |
 |---|---|
-| 验收器必须能 FAIL | 四组反例：插重复条目、篡改脚本、写个会抛异常的门禁、把线宽改成 0.05mm——每次都必须红 |
-| 复发即固化 | 记过错的三个坑（记忆重复、脚本忘同步、改板不留快照）照样复发；做成门禁后不再复发 |
-| 门禁会救自己 | 接续卡 4 天没更新，`resume_card` 门禁在开局直接拦下 |
-| 自己核验不可靠 | 交接文档自查通过→独立核 26 项抓出 1 处漏项；客户端自查通过→独立审查抓出 3 处致命协议问题 |
-| 置信卡必要 | 同一批结论在「可信」和「大概」之间漂移，固定锚点后才可比 |
-| 小模型也编 | 8 道帛书异文题，明确答对 2、答错 4，错得比答对还流畅 |
+| Verifier must be able to FAIL | Four anti-examples (duplicate entry, tampered script, crashing guard, 0.05mm trace width)—each had to turn red |
+| Harden on recurrence >=2 | Three logged pitfalls (duplicate memory, unsynced script, board edit without snapshot) kept recurring until turned into guards |
+| Guards catch real drift | Stale 4-day handover card caught immediately at startup by `resume_card` guard |
+| Self-review is unreliable | Handover doc passed self-review → independent check of 26 items caught 1 missing script; client passed self-review → independent review caught 3 fatal protocol bugs |
+| Confidence card is necessary | Identical findings drifted between "reliable" and "rough" until fixed rubric anchors made scores comparable |
+| Small models hallucinate fluently | On 8 silk-manuscript variant questions, 2 right and 4 wrong—with wrong answers phrased even more fluently |

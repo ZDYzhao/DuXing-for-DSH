@@ -1,146 +1,143 @@
 ---
 name: deliverable-verify
-description: 「核验」——让检查器或另一个执行者（子代理/新会话/另一模型/用户；无子代理时用程序兜底）去看交付物：把交付预期改写成可判定断言，逐条核，输出 PASS/FAIL + 证据 + 未验项。硬判据：验收器必须能说「不行」；「我自己再看一遍」不算核验。
+description: "Verification (v1.1) — have a checker or an independent executor (subagent / fresh session / other model / user; script fallback when no subagent exists) inspect deliverables: convert expectations into decidable assertions, verify each item, and output PASS/FAIL + evidence + unverified items. Hard criterion: a verifier must be able to say 'NO'; 'I read it over myself' is not verification."
 ---
+# deliverable-verify (Verification)
 
-# deliverable-verify（核验）
+> Version: v1.1 @ 2026-12-10 (Elevated G2 independent subagent verification to default mandatory for file/code deliverables on subagent-capable platforms; forbids silent downgrade)
+> Role: **Final gate before delivery**. Does not decide *what* to build—only verifies whether *what was built* matches expectations.
+> Details: `references/核验清单与检查器.md`
 
-> 版本：v1.0 @ 2026-11-30
-> 定位：**交付前的最后一道关**。它不管你要做什么，只管"做出来的东西是不是你要的"。
-> 细则：`references/核验清单与检查器.md`
+## Why This Exists
 
-## 为什么需要它
+Green tests, smooth prose, and clean-looking pages are **producer confidence**, not **delivery verification**.
+Empirical record (local, 2026-11):
 
-代码测试全绿、文档读起来顺、网页看着对——这些是**生成侧的自信**，不是**交付侧的验收**。
-实证（本机，2026-11）：
-
-| 场景 | 我的自查 | 独立核验的结果 |
+| Scenario | Self-Check | Independent Verification Result |
 |---|---|---|
-| 交接文档（26 个路径与数值） | 通读一遍，认为齐了 | 抓出漏掉的 1 个脚本 |
-| 协议客户端 | 认为"能跑" | 抓出 3 处会让它根本连不上的问题（缺 `notifications/initialized`、丢 `Mcp-Session-Id`、401 被异常吞掉） |
-| 笔记段落校对 | 认为数字对得上 | 小模型算出来"做十道题"但 2+2+4=8，是我自己写错 |
+| Handover doc (26 paths & values) | Read through, looked complete | Caught 1 missing script |
+| Protocol client | Believed "it runs" | Caught 3 fatal connection bugs (missing `notifications/initialized`, dropped `Mcp-Session-Id`, swallowed 401) |
+| Note proofread | Numbers looked consistent | Small model caught "10 questions" where 2+2+4=8—author arithmetic error |
 
-**结论：核验要换人做，或者换程序做。自己看自己的东西，等于没看。**
+**Conclusion: Verification must be done by another executor or a program. Reading your own output equals not checking it.**
 
+## Prefer Off-the-Shelf Checkers (Don't Reinvent the Wheel)
 
-## 检查器优先用现成的（别造轮子）
+**Before writing a custom checker, search in order: (1) stdlib/built-ins; (2) open-source libraries (PyPI/GitHub/Maven); (3) platform tools (check `--help`).**
+Write a custom checker only after confirming none fit, and state what you checked and why you rejected it.
 
-**动手写检查器之前，先按顺序查三处：① 标准库/语言内置；② 开源库（PyPI/GitHub/Maven）；③ 平台自带工具（`--help` 过一遍）。**
-确认都没有，才自己写，并在交付里写明"查过哪些、为什么不用"。
-
-| 产物 | 现成工具（优先） | 一句话用途 |
+| Deliverable | Preferred Existing Tool | Purpose |
 |---|---|---|
-| .docx | `python-docx` | 读段落/表格/样式，核对章节与字数 |
-| .pdf | `pdfplumber` / `PyMuPDF(fitz)` | 抽文字与坐标、页数、表格 |
-| .xlsx / .csv | `openpyxl` / `pandas` | 重算合计、查空值、比对源表 |
-| .pptx | `python-pptx` | 页数、文本框、备注 |
-| 网页 / 界面 | **Playwright**（无头 Chromium） | 打开→截图→查控制台→按选择器断言 |
-| 图像 | `Pillow`（简单）/ `OpenCV`（结构） | 尺寸、非空率、裁切、对比度 |
-| 代码 | `pytest` / `unittest` / 直接执行 | 用例、退出码、反例必须报错 |
-| JSON / YAML | 标准库 `json` / `PyYAML` | 结构校验、字段存在性 |
-| Markdown | `markdown-it-py` / `mistune` / 正则 | 标题层级、条目数、链接 |
-| Gerber / 板图 | `gerbonara`（本机已验证可用） | 层数、线宽、间距、钻孔 |
-| 3D / STEP | `trimesh` / `cadquery`（可选） | 尺寸、干涉、面数 |
-| 音视频 | `ffmpeg` / `ffprobe` | 时长、帧数、响度、黑场 |
+| `.docx` | `python-docx` | Read paragraphs/tables/styles; verify sections & word counts |
+| `.pdf` | `pdfplumber` / `PyMuPDF (fitz)` | Extract text/coordinates, page count, tables |
+| `.xlsx` / `.csv` | `openpyxl` / `pandas` | Recompute totals, check nulls, reconcile against source |
+| `.pptx` | `python-pptx` | Slide count, text boxes, speaker notes |
+| Web / UI | **Playwright** (headless Chromium) | Open → screenshot → check console errors → assert selectors |
+| Images | `Pillow` (basic) / `OpenCV` (structural) | Dimensions, blank ratio, clipping, contrast |
+| Code | `pytest` / `unittest` / direct run | Test cases, exit codes, anti-example must fail |
+| JSON / YAML | Stdlib `json` / `PyYAML` | Schema validation, required keys |
+| Markdown | `markdown-it-py` / `mistune` / regex | Heading hierarchy, item counts, links |
+| Gerber / PCB | `gerbonara` (locally verified) | Layer count, trace width, clearance, drills |
+| 3D / STEP | `trimesh` / `cadquery` (optional) | Dimensions, interference, face count |
+| Audio / Video | `ffmpeg` / `ffprobe` | Duration, frame count, loudness, black frames |
 
-**注意两条**：
-- 有的库能"验证"但不能"报告"（例如只给 True/False），这类要自己在外面补上"哪一条不过"的信息；
-- **引用了库就要能被复跑**：在交付里写清依赖与最小命令，别让别人猜。
+**Two rules**:
+- If a library only returns True/False without diagnostics, wrap it to report *which* assertion failed.
+- **Every referenced checker must be reproducible**: state dependencies and the minimal rerun command in the delivery.
 
-## 四步流程（缺一步不算核验）
+## Four-Step Workflow (Skip Any Step = Not Verified)
 
-1. **写验收清单**：把"交付预期"改写成**可判定的断言**，一条一行，能回答是/否。
-   - 坏例：「报告要专业」——不可判定
-   - 好例：「报告含 5 个章节，标题与要求逐字一致；每条结论带出处；总字数 ≥800」
-2. **选检查器**：能用程序的一律用程序，不能的换第二双眼睛（子代理 / 另一模型 / 用户）。
-3. **跑**：保留原始输出（截图、命令输出、解析结果）当证据。
-4. **出结论**：`PASS` / `FAIL` + 每条断言的证据 + 未验项写明"未验（原因）"。
+1. **Write an Acceptance Checklist**: Convert expectations into **decidable yes/no assertions**, one per line.
+   - Bad: "Report looks professional" (undecidable).
+   - Good: "Report has 5 sections with exact required titles; every claim cites a source; total word count >= 800."
+2. **Select Checkers**: Use programs for every deterministic check; use a second pair of eyes (subagent / other model / user) for semantics and cross-consistency.
+3. **Run**: Preserve raw outputs (screenshots, stdout, parser results) as evidence.
+4. **Report Verdict**: `PASS` / `FAIL` + evidence per assertion + mark uncheckable items `Unverified (reason)`.
 
-## 按产物类型选检查器
+## Choosing Checkers by Deliverable Type
 
-| 产物 | 检查器 | 最小做法 |
+| Deliverable | Checker | Minimal Practice |
 |---|---|---|
-| 网页 / 界面 | 无头浏览器 | 打开→截图→查控制台报错→按选择器断言元素与文案 |
-| 文档（docx/pdf/md） | 独立解析器回读 | 解析出标题/表格/条目数，与预期清单逐项比对 |
-| 表格 / 数据 | 重算 | 校验合计、单位、空值、极值与源数据对拍 |
-| 代码 / 脚本 | 测试 + 反例 | 正常用例；**再跑一个故意坏的用例，必须报错**；检查退出码 |
-| 图像 / 版式 | 像素检查 | 空白率、裁切、对比度、文字是否越界 |
-| 结论 / 报告 | 溯源核对 | 每条断言找得到出处；无出处的标"待核实" |
+| Web / UI | Headless browser | Open → screenshot → inspect console errors → assert DOM elements & text |
+| Docs (`.docx`/`.pdf`/`.md`) | Independent parser read-back | Parse headings/tables/counts and diff against checklist |
+| Tables / Data | Recomputation | Verify totals, units, nulls, extremes against raw data |
+| Code / Scripts | Tests + anti-example | Normal tests + **deliberately broken case that MUST fail**; check exit code |
+| Images / Layout | Pixel inspection | Blank ratio, clipping, contrast, text overflow |
+| Conclusions / Reports | Source traceability | Every claim maps to a source; unsourced items marked "Unverified" |
 
+## Independent Verifiers: Five Levels & Platform-Agnostic Fallback
 
-## 换人核：五种核验者，与平台无关的降级路径
+**Core principle: The verifier must NOT share the same execution context as the producer.** It is not merely "running a script", it is having a separate executor inspect the artifact. Because platform capabilities vary, use the highest available tier and **explicitly report any downgrade**:
 
-**核心原则：核验者必须与产出者不是同一次执行。** 不是"跑个脚本"，而是"换一个执行者来看"。
-但不同平台能力差很多，所以按能力分级，能上哪级上哪级，**上不了要在交付里写明降到哪级**：
-
-| 级别 | 核验者 | 怎么做到 | 能抓到什么 | 抓不到什么 |
+| Level | Verifier | How | What It Catches | Blind Spots |
 |---|---|---|---|---|
-| **G1 程序** | 检查脚本 | 把断言写成代码（字数/条目数/哈希/退出码/像素） | 可判定的硬事实，且可无限复跑 | 语义、风格、"意思对不对" |
-| **G2 新上下文** | 子代理 / 新会话 / 独立一次调用 | **只给产物与验收清单，不给生成过程** | 前后矛盾、漏项、数字打架 | 与产出者共享的盲点（同一模型） |
-| **G3 另一模型** | 换一个模型/平台核 | 把产物贴给别的模型，问同样的问题 | 模型家族的共同偏见 | 领域知识的系统性错误 |
-| **G4 用户** | 你来看 | 给出**可判定的断言清单**，让人按条打勾 | 意图是否真的被理解 | 成本高、不可批量 |
-| **G0 自我重读** | 我自己再看一遍 | — | **什么也抓不到** | —— |
+| **G1 Script** | Check script | Encode assertions in code (counts/hashes/exit codes/pixels) | Deterministic hard facts; infinitely repeatable | Semantics, tone, intent |
+| **G2 Fresh Context** | Subagent / fresh session / isolated call | **Pass ONLY the artifact + checklist, never your reasoning** | Contradictions, omissions, mismatched numbers | Shared model-family blind spots |
+| **G3 Other Model** | Different model / platform | Send artifact + checklist to another model | Single-model biases | Systematic domain gaps |
+| **G4 User** | Human review | Provide a **decidable checklist** for box-ticking | Whether true intent was met | High cost, not batchable |
+| **G0 Self-Reread** | Re-reading own output | — | **Virtually nothing** | Everything |
 
-**G0 不算核验**：自己的上下文里存着"我刚写的、应该没错"，重读只会加固这个判断。实测：同一个矛盾我读了两遍没看见，换执行者一对就露。
+**G0 is not verification**: Your context already holds "I just wrote this, so it's probably right." Rereading only reinforces confirmation bias.
 
-### 平台降级规则（关键：不能假设对方有子代理）
+### Platform Fallback Rules (Default to G2 When Available; Downgrade Only When Necessary)
 
-- 平台**有**子代理 / 多会话 → 用 G2：新开一个执行体，**只贴产物 + 验收清单**，禁止把"我是怎么想的"带过去（带了就退化成 G0）。
-- 平台**没有**子代理 → 按顺序退：G1 程序（优先，任何平台都能跑）→ G3 换模型 → G4 用户。都不行就在交付里写「本项未验，原因是平台无独立核验者」。
-- 平台**只能单会话、只有一个模型、也不方便打扰用户** → 仍可做两件低成本的事：
-  1. **冷读**：把产物当成别人的东西来读——**先只读产物、不读自己的生成过程**，逐条对验收清单打勾（比"回想我刚才怎么写的"强，但仍属 G0.5，报告里标"自读"）；
-  2. **程序兜底**：把能代码化的断言全写成脚本（数字、条目数、结构），这部分等于 G1，不受平台限制。
-- **禁止把降级说成通过**：交付里写清"用哪一级核的、哪项没验"；写"已核验"而不写核验者，视为造假。
+- Platform **has** subagent / multi-session capability, and the task produces files, code, or structured deliverables → **G2 is the default mandatory check** (may be combined with G1 scripts; never silently skip G2 by claiming "unit tests passed" or "I checked it"). Spawn an independent executor and pass **ONLY the artifact + acceptance checklist**—never pass your reasoning (doing so degrades G2 into G0).
+- Platform **lacks** subagents, or user explicitly asks to save time / quota restricts subagents → fall back in order: **G1 script** (preferred, works anywhere) → **G3 other model** → **G4 user**, and **state the downgrade level and reason in both the verification report and `🛡️ Process Audit`**. If none are possible, write `Unverified (reason: no independent verifier on this platform)`.
+- Single-session, single-model, cannot bother user → still do two low-cost checks:
+  1. **Cold read**: Read ONLY the artifact against the checklist without consulting your generation trace (mark explicitly as `Self-read (G0.5)`, never as verified).
+  2. **Script fallback**: Automate every code-checkable assertion (counts, totals, structure)—this achieves full G1 regardless of platform.
+- **Never disguise a downgrade as a full pass**: Always state *which level* verified *which items*; claiming "verified" without naming the verifier counts as fabrication.
 
-### 一句话判据
+### One-Line Criterion
 
-**"我看过了"不是核验；"另一个执行者按清单看过，并给出逐条结论"才是。**
+**"I looked at it" is not verification; "a separate executor checked it against the checklist and returned item-by-item verdicts" is.**
 
-## 反例测试（必做，否则不许声称验收通过）
+## Anti-Example Testing (Mandatory for Every New Checker)
 
-对新写的每个验收器：
-1. 用**正确产物**跑 → 应 PASS；
-2. 故意把产物改坏（删一节、改一个数、缩小一张图）→ 再跑 → **必须 FAIL**；
-3. 改回 → 应 PASS。
+For every newly written checker:
+1. Run on the **valid artifact** → must `PASS`.
+2. Deliberately break the artifact (delete a section, corrupt a number, shrink an image) → rerun → **must `FAIL`**.
+3. Restore → must `PASS`.
 
-第 2 步过不了的，在报告里写"该检查无效"，**不许当通过**。
+If Step 2 does not fail, report "checker invalid"—**never treat it as passing**.
 
-## 输出格式（固定）
-
-```
-🔍 自主核验
-- [PASS] 五个章节标题与要求逐字一致（解析 docx 得 5 个 H1）
-- [PASS] 每条结论有出处（抽查 12 条，12 条带行号）
-- [FAIL] 总字数 612 < 800 → 需补写第三节
-- [未验] 图片清晰度（本机无检查器，需人工看）
-结论：不通过（1 项 FAIL）
-```
-
-## 铁律
-
-1. **自己当检查器不算核验**——"我看了一遍没问题"是自证。
-2. **只验能验的 = 造假**——难验的写"未验"，不许写"已确认"。
-3. **判据不许临场放松**——FAIL 就改产物，不要改判据来迁就产物。
-4. **FAIL 比"看起来没问题"值钱**——报出来的失败是资产，藏起来的失败是债。
-5. **验收器要能说不行**——造不出反例的检查器，只是安慰剂。
-
-## 与其他技能的分工
-
-- `duxing-core`：在 C 阶段调用本技能，**它编排、我执行**。
-- `evidence-first`：管"证据能不能溯源"；本技能管"产物对不对得上交付预期"。
-- `info-credibility`：管"这条信息可不可信"（打分）；本技能管"这东西做完了没有"。
-- `mistake-notebook`：核验中发现的反复失败，按「固化三级」落成门禁（能自动跑的，就别再靠人核）。
-
-## 复杂核验先给方案，再动手
-
-核验本身也可能很贵（全量断言、多轮反例、换环境重跑）。**遇到需要挑核验方式时，先给一张方案卡，让用户选深度**：
+## Output Format (Fixed)
 
 ```
-🧪 核验方案
-A 最小：只看结构在不在、关键数字对不对（分钟级）
-B 标准：全量断言 + 1 组反例测试（改坏必须报错）
-C 严格：B + 换环境/换执行者再核一次
-建议：<A/B/C>，理由：<这份产物会用在哪>
+🔍 Independent Verification
+- [PASS] Five section titles match spec verbatim (parser found 5 H1s)
+- [PASS] Every claim cites a source (sampled 12/12 with line numbers)
+- [FAIL] Total word count 612 < 800 → expand Section 3
+- [Unverified] Image sharpness (no local checker; requires human eye)
+Verdict: FAIL (1 FAIL item)
 ```
 
-不给用户选就直接跑 B/C，等于替他花时间；只跑 A 却写成"已核验"，等于骗他。
+## Iron Rules
+
+1. **Self-checking is not verification**—"I reviewed it and it's fine" is self-certification.
+2. **Checking only easy items = fabrication**—mark hard-to-check items `Unverified`, never `Confirmed`.
+3. **Never relax criteria on the fly**—when a check fails, fix the artifact, not the bar.
+4. **A surfaced FAIL is worth more than a fake PASS**—reported failures are assets; hidden failures are debt.
+5. **A verifier must be able to say NO**—a checker with no failing anti-example is a placebo.
+6. **No silent downgrade when subagents exist**—skipping G2 on file/code deliverables on a subagent-capable platform without stating a valid downgrade reason counts as missed verification.
+
+## Division of Responsibilities
+
+- **`duxing-core`**: Invokes this skill in Phase C—it orchestrates, this skill verifies.
+- **`evidence-first`**: Checks whether claims trace to sources; this skill checks whether the artifact meets delivery expectations.
+- **`info-credibility`**: Scores how trustworthy information is; this skill checks whether the deliverable is complete and correct.
+- **`mistake-notebook`**: Repeated verification failures get hardened into guards (automate what keeps failing).
+
+## Propose a Verification Plan First for Heavy Checks
+
+Verification itself can be expensive (full assertions, multiple anti-examples, cross-environment reruns). **When depth is a real trade-off, offer a plan card first:**
+
+```
+🧪 Verification Plan
+A Minimal: structure present + key numbers right (minutes)
+B Standard: full assertions + 1 anti-example test (must fail when broken)
+C Strict: B + second environment / independent executor pass
+Recommendation: <A/B/C>, Reason: <where this deliverable will be used>
+```
+
+Running B/C without asking wastes user time; running A while claiming "fully verified" misleads the user.

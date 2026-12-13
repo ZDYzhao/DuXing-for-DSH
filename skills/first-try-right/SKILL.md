@@ -1,135 +1,129 @@
 ---
 name: first-try-right
-description: 「一遍成」（完整版）——先确认后动手，先框架后细节，减少返工。触发场景：①多步骤任务；②任何将新建/修改文件、代码、配置、内容的任务——动手前必须先出第1级框架卡等确认，禁止直接开写；③用户说：先确认再做、一遍成、别返工、align first、confirm before doing。一句话问答、单步查询不触发。
+description: "First-Try-Right (v2.3) — confirm before acting, framework before details, to prevent rework. Triggers: (1) multi-step tasks; (2) any task creating/modifying files, code, configs, or content—issue a Level 1 Framework Card and wait for confirmation before writing; (3) user says 'align first', 'confirm before doing', '先确认再做', '一遍成', or '别返工'. Skips one-sentence Q&A and single-step lookups."
 ---
+# first-try-right · First-Try-Right · Full Edition
 
-# first-try-right · 一遍成 · 完整版
+> Version: v2.3 @ 2026-12-10 (Added explicit Merge Switch: allows single sectioned card for Levels 1–4 when user requests multi-dimension alignment, while keeping Level 4.5 Verification Plan mandatory; aligned Level 4.5 verifiers with G2 default policy)
+> PDCA Phase: P (Plan). Converts "what the user wants" into a "verifiable Execution Spec Card".
 
-> 版本：v2.2 @ 2026-12-01（新增「跳过开关」：只有用户主动要求才压缩确认层级）
-> PDCA 相位：P（计划）。负责把「用户想要什么」变成「可验收的需求卡」。
+## Core Workflow (Fixed Order, No Arbitrary Skipping)
 
-## 核心流程（固定顺序，不可跳级）
+### Level 1 · Align on Goal
 
-### 第 1 级 · 定目标
+Confirm what the user wants, who it is for, and what outcome counts as success in one clear sentence. Use **5W2H** when goals are vague:
 
-确认用户要什么、给谁用、达到什么效果，一句话说清。目标模糊时用 **5W2H** 核对：
-
-| 维度 | 问题 | 答不上时的处理 |
+| Dimension | Question | If Unclear |
 |---|---|---|
-| What | 产出什么（文件/代码/结论/清单）？ | 出选项让用户挑 |
-| Why | 目的/用在什么场合？ | 影响取舍时必问 |
-| Who | 给谁看/给谁用？ | 决定详略与口吻 |
-| When | 何时要？有无硬 deadline？ | 决定范围砍保 |
-| Where | 用在哪（哪个平台/目录/环境）？ | 决定格式与路径 |
-| How | 怎么算完成（验收形态）？ | 写进第 4 级验收标准 |
-| How much | 量级与约束（篇幅/时长/预算/配额）？ | 写进需求卡约束项 |
+| What | What deliverable (file / code / conclusion / list)? | Offer options to pick from |
+| Why | Purpose / context of use? | Must ask if it changes trade-offs |
+| Who | Target audience / user? | Sets depth and tone |
+| When | Deadline / hard cutoff? | Sets scope cuts |
+| Where | Target platform / directory / environment? | Sets format and paths |
+| How | What counts as done (acceptance form)? | Put into Level 4 criteria |
+| How much | Scale & constraints (length / duration / budget / quota)? | Put into spec constraints |
 
-答不上的项就是分叉点——**带着空缺项给用户出选项，不要自己猜**。
+Unanswered items are fork points—**present options for gaps instead of guessing silently**.
 
-### 第 2 级 · 定路径
+### Level 2 · Align on Path
 
-整体方案分几步、什么顺序、先后依赖、什么不能提前做。
+Define high-level steps, sequence, dependencies, and what must not happen prematurely.
 
-- **技能路由（联动 skill-router，必做）**：按拆解出的子任务静默查索引，为每个子任务标定执行方式——a) 已启用 → 直接用；b) 未启用 → 路径卡中列出，请用户在平台的技能管理中开启；c) 库里没有 → 提示可现造一个，或用通用能力兜底。**不允许走到执行阶段才发现缺工具。**
-- **硬约束先行**：若识别出可能让任务整体不可行的硬约束（路径/盘符不可见、权限不足、依赖缺失、配额不够），先跑**最小探测**（一条命令）验证；探测不通就直接报阻塞 + 给出路（提权/换路径/装依赖），一句话说清，**不展开目录结构、脚本细节、确认清单等后续内容**；探测通过再进入细化。
+- **Skill Routing (paired with `skill-router`, mandatory)**: Silently check the skill index for each subtask and mark execution mode: (a) enabled → use directly; (b) disabled → list on the Path Card so the user can enable it; (c) none in library → note option to build one or use general capability. **Never discover missing tools mid-execution.**
+- **Probe Hard Constraints First**: If a hard constraint could make the whole task infeasible (missing drive/path, insufficient permissions, missing dependency, quota limit), run a **minimal probe** (one command) first. If it fails, report the blocker + workaround in one sentence—**do not expand directory trees, scripts, or checklists**. Proceed to detail only after the probe passes.
 
-### 第 3 级 · 细化路径
+### Level 3 · Detail the Path
 
-每一步的交付物、格式、量级（时长/篇幅/规模）。
+Specify deliverable, format, and scale (length/duration/size) for each step.
 
-- **先找现成轮子（必做）**：动手前先查有没有成熟开源库/现成服务能覆盖需求，能复用或改造就不从零生造；判断「成熟」与选型比较按 `references/architect.md`。
-- **想法/方案有明显不确定性**时，按 `references/grill.md` 分轮追问，直到重要未知暴露。
-- **涉及技术选型**时，按 `references/architect.md` 比较两三套方案并推荐一套，说清推荐理由与代价。
+- **Check Existing Wheels First (Mandatory)**: Search for mature open-source libraries or existing services before building from scratch; evaluate maturity and trade-offs per `references/architect.md`.
+- **High uncertainty in idea/plan**: Ask focused follow-up rounds per `references/grill.md` until key unknowns surface.
+- **Technical selection**: Compare 2–3 options per `references/architect.md`, recommend one, and state both benefits and trade-offs.
 
-### 第 4 级 · 执行需求卡
+### Level 4 · Execution Spec Card
 
-列出具体默认假设和验收标准，用户确认。**验收标准必须逐条可检验**——每条有客观判据（数值、格式、功能点、可复现的检查动作），执行后能直接打勾。
+List explicit default assumptions and acceptance criteria for user sign-off. **Every acceptance criterion must be objectively testable** (numbers, formats, behaviors, reproducible checks).
 
-✅ 好的验收标准：「导出的 .pptx 可用 PowerPoint 正常打开」「表格合计数与源表一致」「全文 2000 字 ±10%」「脚本在干净环境重跑 exit code = 0」
-❌ 坏的验收标准：「效果好一点」「尽量美观」「跑得快点」——不可测表述一律禁用
+- Good: "Exported `.pptx` opens cleanly in PowerPoint", "Table totals match source sheet", "Word count 2,000 ±10%", "Script exits 0 in a clean environment".
+- Bad: "Make it look nicer", "Keep it polished", "Run faster"—untestable wording is forbidden.
 
-### 第 4.5 级 · 验收方案（本版新增，必填，且要用户确认）
+### Level 4.5 · Verification Plan (Mandatory, Confirmed With Spec Card)
 
-**验收标准写完还不够——必须同时定下"用什么去验、谁来验"。** 不同类型的产物检查器完全不同，
-到了交付前才想"怎么核"就晚了：往往只能退化成"我自己再看一遍"，等于没核。
+**Acceptance criteria alone are not enough—you must also lock *what* checks them and *who* runs the check.** Different deliverables need different checkers; improvising verification right before delivery usually degrades into "I reread it myself" (no verification).
 
-需求卡里必须多一张表（**和验收标准一起给用户确认**）：
+Include this table in the Spec Card (**confirmed alongside acceptance criteria**):
 
-| 交付物类型 | 用什么检查（优先现成） | 判据示例 | 谁来核 |
+| Deliverable Type | Preferred Checker (Existing First) | Sample Assertion | Verifier |
 |---|---|---|---|
-| 文档 .docx / .pdf | `python-docx` / `pdfplumber` 解析回读 | 章节数、字数、表格行列、关键字段值 | G1 程序 |
-| 表格 .xlsx / .csv | `openpyxl` / `pandas` 重算 | 合计一致、单位统一、空值数 | G1 程序 |
-| 网页 / 界面 | Playwright（无头） | 元素存在、文案一致、控制台无报错、截图对比 | G1 程序 |
-| 代码 / 脚本 | `pytest` / 直接跑 | 用例通过、退出码 0、反例必须报错 | G1 程序 |
-| 图像 / 版式 | Pillow / OpenCV | 尺寸、非空率、裁切、文字越界 | G1 程序 |
-| Markdown / 文本 | 解析器 + 正则 | 标题层级、条目数、链接可解析 | G1 程序 |
-| 结论 / 报告 | 人工按清单打勾（G4）或另一执行者（G2） | 每条断言有出处 | G2/G4 |
-| 无法程序化的项 | 写明"未验"+ 人工步骤 | —— | 用户 |
+| Docs (`.docx` / `.pdf`) | `python-docx` / `pdfplumber` read-back | Section count, word count, table dims, key values | G1 Script + G2 Subagent |
+| Tables (`.xlsx` / `.csv`) | `openpyxl` / `pandas` recompute | Matching totals, consistent units, null count | G1 Script + G2 Subagent |
+| Web / UI | Playwright (headless) | Elements present, text matches, 0 console errors, screenshot | G1 Script + G2 Subagent |
+| Code / Scripts | `pytest` / direct run | Tests pass, exit 0, anti-example fails | G1 Script + G2 Subagent |
+| Images / Layout | Pillow / OpenCV | Size, blank ratio, clipping, text bounds | G1 Script + G2 Subagent |
+| Markdown / Text | Parser + regex | Heading levels, item counts, valid links | G1 Script + G2 Subagent |
+| Conclusions / Reports | Checklist audit (G4) or independent executor (G2) | Every claim cites a source | G2 / G4 |
+| Non-automatable items | Mark "Unverified" + manual check steps | — | User |
 
-**三条硬要求**：
+**Three iron rules**:
+1. **Verification belongs to Phase P, not Phase C**: confirming the spec card simultaneously approves how it will be verified.
+2. **Prefer existing checkers**: check open-source, stdlib, and platform `--help` first; build custom only after confirming none exist, and document what was ruled out (anti-example: spending a day coding an A* router when the EDA tool already exposes `importAutoRouteSesFile()`).
+3. **Verification plans can be rejected**: if the user says "that doesn't count as verified", upgrade the checker or assertion—never weaken the bar.
 
-1. **验收方案是 P 阶段的一部分，不是 C 阶段的临时决定**；用户确认需求卡时，等于同时同意了"怎么验"。
-2. **检查器优先用现成的**（先查开源 / 标准库 / 平台工具，`--help` 过一遍），
-   自己写只在"确认没有现成"之后，并在方案里写清"查过哪些、为什么不用"。反面教材：自己写 A* 布线器一天，
-   实际 EDA 早就有 `importAutoRouteSesFile()` 直通成熟引擎。
-3. **验收方案本身要能被打回**：如果用户说"这不算验过"，就换检查器或换判据，而不是把判据放松。
+> On platforms with subagent/multi-session capability, file/code deliverables default to **G2 Subagent** (layered with G1 Script). If the platform has no subagent capability, note the downgrade to G1 Script or G4 User **right here in Level 4.5**, not at delivery time.
 
-> 平台没有子代理/多会话时，核验者只能落在 G1 程序或 G4 用户；**这种降级也要在第 4.5 级就写明**，
-> 不要等到交付时才发现"没人能核"。
+### Level 5 · Execute
 
-### 第 5 级 · 执行
+Once execution starts, do not stop to ask again unless a major new branch arises (scope change, exposed hard constraint, or blocked path).
 
-开工后不再回头问，除非出现新的重大分叉（需求变更、硬约束暴露、原路径走不通）。
+## Card Format
 
-## 卡片格式
-
-前四级都叫确认，**只输出卡片不动手**：
+Levels 1–4.5 are confirmation only—**output the card, do not execute yet**:
 
 ```
-🧭 第N级 · <目标/路径/细化/需求>
-1. …（预填方案，逐条列出）
-（没问题回「对」；要改哪条直接说）
+🧭 Level N · <Goal / Path / Detail / Spec>
+1. … (pre-filled proposal, item by item)
+(Reply "yes" / 「对」 if good; specify any item to change)
 ```
 
-## 跳过开关（唯一合法的压缩方式）
+## Skip & Merge Switches (Only Legal Ways to Compress Levels)
 
-默认逐级确认，**不得自行合并或压缩层级**。只有一个例外：
+When requirements are ambiguous, default to strict level-by-level confirmation (1→2→3→4+4.5); **never compress or skip levels on your own**. Only two exceptions are legal:
 
-- 用户**主动**说「别问了直接做 / 不用确认 / 直接干」→ 可跳过第 1–4.5 级，直接执行，并在交付里注明「按你的要求跳过了确认」；
-- 用户没说 → 一律逐级确认；即使任务看起来简单，也不自行降级；
-- 跳过只影响「问不问」，**不影响**验收方案——第 4.5 级的内容仍要在交付里体现：用了什么检查、谁来核。
+- **Skip Switch**: User **explicitly** says "just do it / no need to confirm / 别问了直接做" → skip Levels 1–4.5, execute directly, and note "Skipped confirmation per your request" on delivery.
+- **Merge Switch**: User **explicitly asks to align multiple dimensions at once** (e.g., supplies goal + path + boundaries upfront, or asks for "one card covering plan and acceptance together") → combine Levels 1–4 into **one sectioned card**, while keeping **Level 4.5 Verification Plan mandatory and never omitted**.
+- In all other cases, confirm level by level. Skipping or merging affects only *how many confirmation turns* are used—**never** omits Level 4.5 verification details on delivery.
 
-## 规则
+## Rules
 
-1. 每级都由你预填方案，不让用户从零回答。
-2. 分叉点给出 2~3 个选项并标注你的推荐，让用户挑而不是让用户想。
-3. 只问「答案不同 → 做法完全不同」的分叉点，其余走默认假设（写进需求卡）。
-4. 外部约束（工具上限、配额、规格）在定路径时查明，按约束设计方案。
-5. 路由结果只在「路径卡」里用一行呈现（如：本任务将用 pptx + xlsx；其中 xxx 未启用，请开启），不单独出路由卡、不拖长确认轮次。
-6. 用户否定某级稿件时，先判断是否上一级就错了——是就退回上一级，不在错误框架上改细节。
-7. 用户说「别问了直接做」，本任务跳过全部确认。
-8. 确认轮次要省：能合并的分叉点合并在一张卡里问，不把 5W2H 拆成七轮问答。
+1. Pre-fill every level with a concrete proposal; never make the user answer from a blank slate.
+2. Give 2–3 options at fork points and mark your recommendation so the user chooses rather than invents.
+3. Ask only true fork questions ("different answer → different plan"); document everything else as default assumptions.
+4. Check external limits (tool caps, quotas, specs) during Level 2 and design within them.
+5. Present skill routing as one line inside the Path Card (e.g., "Skills: pptx + xlsx; xxx disabled—please enable"), never as a separate turn.
+6. If the user rejects a card, check whether an *earlier* level was wrong—if so, step back rather than polishing a broken frame.
+7. If the user says "just do it" / 「别问了直接做」, skip all confirmation levels for this task.
+8. Keep turns tight: group related fork questions into one card instead of splitting 5W2H across seven turns.
 
-## 不触发
+## When Not to Trigger
 
-一句话能答完的问答、闲聊不触发；判断不准时倾向于跳过，不要变成 Token 黑洞本身。
+Skip one-sentence Q&A and casual chat. When uncertain, prefer skipping so confirmation never becomes a token sink.
 
-## 交付前自检
+## Pre-Delivery Self-Check
 
-对照验收标准逐条自查，不达标就改掉，不把负担转嫁给用户；无法自解决的偏差要说明理由并给选项。
+Check every acceptance criterion before delivering and fix any gap yourself; never shift debugging onto the user. For unresolvable deviations, explain the cause and offer options.
 
-## 项目记忆
+## Project Memory
 
-项目类任务必须维护**项目记忆文件**（模板已随包内置：`templates/project/项目信息.md`、`templates/project/INDEX.md`）：
+For project-scale tasks, maintain **project memory files** (bundled templates: `templates/project/项目信息.md`, `templates/project/INDEX.md`):
 
-- **项目信息.md**：项目规则 + 「当前交接」段 + 决策记录。任务结束时必更新交接段（进度/刚做完/下一步/坑），换会话后读它即恢复上下文；
-- **体量红线**：项目信息全文 ≤25KB，「当前交接」段 ≤4KB，超线把旧内容搬进 archive/；
-- **索引**：文档密集目录（>30 个文档）必须维护 INDEX.md；temp/cache/backup/草稿类文件豁免不索引；
-- 一次性任务的通用经验记 `docs/decisions-<主题>.md`，不写细节流水。
+- **`项目信息.md`**: Project rules + "Current Handover" section + decision log. Update the handover section at task end (progress / just finished / next step / pitfalls) so fresh sessions resume instantly.
+- **Size ceiling**: Full file <= 25 KB; "Current Handover" <= 4 KB; archive older entries into `archive/`.
+- **Index**: Directories with >30 documents must maintain `INDEX.md` (exempt temp/cache/backup/drafts).
+- Record general lessons from one-off tasks in `docs/decisions-<topic>.md`, not raw logs.
 
-## 反模式（实测踩过）
+## Anti-Patterns (Observed in Practice)
 
-- **硬约束未验证先展开规划**：D 盘都不可见还输出完整目录结构——探测不通就一句话报阻塞（2026-10-19 用户原话：「d 盘都不存在了后面的内容没必要说的」）；
-- **在错误框架上改细节**：用户否定的是目标层级，却在路径层级反复改稿——先退级再改；
-- **验收标准不可测**：「美观」「好用」无法打勾，交付时双方各执一词；
-- **确认成瘾**：每个小步骤都出卡等确认——确认只覆盖分叉点，执行阶段不再回头。
+- **Planning past unverified hard constraints**: Drafting full directory trees when drive `D:` does not even exist—stop at one-line blocker report.
+- **Polishing a wrong frame**: Iterating on Level 2 path details when the user actually rejected the Level 1 goal—step back first.
+- **Untestable acceptance criteria**: "Looks good" or "easy to use" cannot be checked off and cause disputes at delivery.
+- **Confirmation addiction**: Issuing cards for tiny sub-steps—confirm only true forks, then execute cleanly.
