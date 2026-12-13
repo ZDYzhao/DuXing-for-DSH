@@ -64,13 +64,13 @@
 境内看国家企业信用信息公示系统、信用中国、裁判文书网、巨潮资讯；境外看 SEC EDGAR、Companies House、
 OpenCorporates、GLEIF（LEI）、World Bank/OECD；学术境外用 arXiv/PubMed/OpenAlex。
 跨境认实体靠**唯一键**（统一社会信用代码 18 位 / LEI 20 位 / CIK / Companies House number），不靠名字；
-中文名与官方英文名要双向核对。完整清单见 `references/跨境源清单.md`。
+中文名与官方英文名要双向核对。完整清单见 `references/cross-border-sources.md`。
 
 ## 检索式：怎么问（v3.0）
 
 渠道说去哪查，检索式说用什么词。按实体类型套模板：人名的同名消歧（单位+时间+领域）、公司的**曾用名**、
 型号的变体后缀、统计的口径、事件的官方通报与最早出处、法规的现行有效性；
-通用技法含精确引号/`site:`/反向检索/引用链回溯/Wayback 快照。完整模板见 `references/检索式playbook.md`。
+通用技法含精确引号/`site:`/反向检索/引用链回溯/Wayback 快照。完整模板见 `references/search-playbook.md`。
 
 ## 可达性三档（v2.8）
 
@@ -92,7 +92,7 @@ OpenCorporates、GLEIF（LEI）、World Bank/OECD；学术境外用 arXiv/PubMed
 
 总分 17–20 = A（可断言）｜13–16 = B（可断言须标依据）｜8–12 = C（只能写"待核实/推测"）｜0–7 = D（不得作结论）。
 
-细则见 `references/置信卡-五维评分.md`；ICS 十维细则见 `references/ics-guide.md`。
+细则见 `references/confidence-card-5-dim.md`；ICS 十维细则见 `references/ics-guide.md`。
 
 ## 与其他技能的关系
 

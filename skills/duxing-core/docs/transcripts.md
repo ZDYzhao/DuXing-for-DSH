@@ -18,8 +18,8 @@ v3.2 把三条新能力（固化 / 置信卡 / 产出核验）全部写进编排
 
 | 能力 | 归属 | 形态 |
 |---|---|---|
-| 复发问题固化 | `mistake-notebook` | 新增「时机五：固化」+ `references/固化-可复用检查.md` |
-| 置信度核查 | `info-credibility` | 新增「轻量置信卡（五维 20 分）」+ `references/置信卡-五维评分.md` |
+| 复发问题固化 | `mistake-notebook` | 新增「时机五：固化」+ `references/hardening-reusable-checks.md` |
+| 置信度核查 | `info-credibility` | 新增「轻量置信卡（五维 20 分）」+ `references/confidence-card-5-dim.md` |
 | 产出物核验 | `deliverable-verify`（**新增 1 个技能**） | SKILL + references + docs |
 | 编排 | `duxing-core` | 只保留"什么时候调谁"，C 阶段变成三道关 |
 

@@ -6,7 +6,7 @@ description: "Verification (v1.1) — have a checker or an independent executor 
 
 > Version: v1.1 @ 2026-12-10 (Elevated G2 independent subagent verification to default mandatory for file/code deliverables on subagent-capable platforms; forbids silent downgrade)
 > Role: **Final gate before delivery**. Does not decide *what* to build—only verifies whether *what was built* matches expectations.
-> Details: `references/核验清单与检查器.md`
+> Details: `references/verification-checklist-and-checkers.md`
 
 ## Why This Exists
 

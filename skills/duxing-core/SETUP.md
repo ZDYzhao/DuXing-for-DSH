@@ -44,9 +44,9 @@
 
 - 本技能无 `references/`；全部编排规则在 `SKILL.md` 正文
 - 三条能力的细则在各自技能里：
-  - 固化 → `mistake-notebook/references/固化-可复用检查.md`
-  - 置信卡 → `info-credibility/references/置信卡-五维评分.md`
-  - 核验 → `deliverable-verify/references/核验清单与检查器.md`
+  - 固化 → `mistake-notebook/references/hardening-reusable-checks.md`
+  - 置信卡 → `info-credibility/references/confidence-card-5-dim.md`
+  - 核验 → `deliverable-verify/references/verification-checklist-and-checkers.md`
 - 门禁系统（可选）：`~/.dsh/guards/` 下的 `run_guards.py` + `guard_manifest.json` + `guard_*.py`
 
 ## 验证「子代理优先」（v3.3）

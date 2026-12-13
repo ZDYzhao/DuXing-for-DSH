@@ -52,7 +52,7 @@ Never skip because the user did not mention it or the task feels urgent—"small
 **Three iron rules**: Must be able to FAIL (anti-example verified) | Error includes fix | Guard crash counts as FAIL.
 **Anti-rot**: `registry` guard verifies manifest ↔ script alignment; guards green for 6 months with zero recurrence may be retired (archive before deleting).
 
-See `references/固化-可复用检查.md` for details and minimal skeletons.
+See `references/hardening-reusable-checks.md` for details and minimal skeletons.
 
 ### Trigger 4: Pre-Report Self-Check (Mandatory Safety Net Before Delivery)
 

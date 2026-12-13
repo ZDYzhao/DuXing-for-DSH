@@ -83,5 +83,5 @@
 
 ## 关于「国内外源清单」
 
-跨境与境外源的完整清单在 `references/跨境源清单.md`：境内看国家企业信用信息公示系统、信用中国、裁判文书网、巨潮资讯；
+跨境与境外源的完整清单在 `references/cross-border-sources.md`：境内看国家企业信用信息公示系统、信用中国、裁判文书网、巨潮资讯；
 境外看 SEC EDGAR、Companies House、OpenCorporates、GLEIF（LEI）、World Bank/OECD；学术用 arXiv/PubMed/OpenAlex。

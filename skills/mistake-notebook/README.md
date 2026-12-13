@@ -40,7 +40,7 @@
 三条硬要求：必须能 FAIL（拿真实反例验过）｜报错带修法｜门禁自身出错算 FAIL。
 反面同样成立：**落了一个不会失败的检查，也等于没处置**（实测删掉过一个永远 PASS 的门禁）。
 
-细则见 `references/固化-可复用检查.md`。
+细则见 `references/hardening-reusable-checks.md`。
 
 ## 输出/写入位置
 

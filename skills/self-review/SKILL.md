@@ -1,47 +1,47 @@
 ---
 name: self-review
-description: 「自我复盘」（完整版）——可选增强技能，默认不启用。用户明确说「建自我复盘/自我档案/懂我的助手/复盘我自己/建立个人档案库」并确认数据授权后使用。把用户授权提供的个人数据整理成结构化档案库，让 AI 基于档案客观评价用户、纠正认知、追踪成长。绝不主动索取数据；用户没提就不碰。（默认不参与；需用户显式开启后才按上述触发面工作。）
+description: "Self-Review (v2.0) — an optional enhancement skill, disabled by default; enable explicitly with user data authorization. Builds a structured personal archive so the AI can evaluate you objectively, correct cognitive biases, and track growth. Never solicits personal data; does nothing unless the user asks and explicitly enables it."
 ---
 
-# 自我复盘（Self Review）· 可选增强 · 完整版
+# Self Review · Optional Enhancement · Full Edition
 
-> 版本：v2.0 @ 2026-10-25（完整版：补纠偏条目与复盘报告模板、隐私分级；规则与 v1.1 一致）
-> 性质：**可选插件**。用户不主动要求，本技能永远不参与任务。
+> Version: v2.0 @ 2026-12-14 (English edition of the v2.0 ruleset; content identical)
+> Nature: **optional plugin**. Unless the user asks for it, this skill never takes part in a task.
 
-把用户授权的个人数据沉淀为结构化档案库——AI 助手「懂用户」的根基。
+Consolidate user-authorized personal data into a structured archive — the foundation of an AI assistant that "understands the user".
 
-## 铁律（优先级高于一切流程）
+## Iron rules (priority above every process)
 
-1. **用户不授权，一个字节都不碰**。不主动索要文件、聊天记录、任何个人数据；用户没提这茬，本技能如同不存在
-2. **选A只建空模板**；选B/C只处理用户指名的材料，未指名的一律不读
-3. **不抓取、不猜身份**（账号/手机号/身份证等）；材料里出现的敏感信息原样留存在本地档案，**不外传、不进对话引用、不写进长期记忆**
-4. 档案全部落盘在**用户指定的本地目录**，用户随时可删；删除请求立即执行并确认
-5. **档案库永不进 git 仓库**：不得把档案目录建在任何 git 仓库内；用户坚持建在仓库内时，必须先把档案路径写进该仓库 .gitignore 并确认生效，再继续
+1. **Without user authorization, do not touch a single byte**. Do not proactively ask for files, chat logs, or any personal data; if the user does not raise it, this skill might as well not exist
+2. **Option A builds only an empty template**; options B/C process only the materials the user names, and anything unnamed is never read
+3. **No scraping, no identity guessing** (account numbers/phone numbers/ID numbers, etc.); sensitive information appearing in the materials stays as-is in the local archive, **never sent outside, never quoted in conversation, never written into long-term memory**
+4. All archives are stored on disk in the **local directory the user designates**, and the user can delete them at any time; a delete request is executed immediately and confirmed
+5. **The archive never enters a git repository**: never create the archive directory inside any git repository; if the user insists on creating it inside one, first write the archive path into that repository's .gitignore and confirm it takes effect, then continue
 
-## 授权三选（启动时必出此卡）
+## Three authorization options (this card must appear at startup)
 
 ```
-🧭 自我复盘 · 数据授权
-A. 只建空档案模板，我自己慢慢填（零数据接触）
-B. 我口述/粘贴经历给你整理（最小接触）
-C. 授权你读取我指定的材料（逐类确认：文档/聊天记录/其他）
-（选C时每类材料单独再问一次：路径是什么、读哪些）
+🧭 Self-Review · Data Authorization
+A. Create only an empty archive template; I fill it in myself (zero data contact)
+B. I dictate/paste my experiences and you organize them (minimal contact)
+C. Authorize you to read materials I designate (confirm per category: documents / chat logs / other)
+(If C: ask one more time for each category — what path, which parts)
 ```
 
-## 隐私分级（写入档案前先定级）
+## Privacy classification (classify before writing into the archive)
 
-| 级 | 内容 | 处理 |
+| Level | Content | Handling |
 |---|---|---|
-| P0 公开 | 已公开的作品、公开言论 | 正常归档 |
-| P1 个人 | 经历、知识、决策、情绪记录 | 归档，仅本地 |
-| P2 敏感 | 财务细节、健康、家庭关系 | 归档前单独确认一次；对话引用时脱敏 |
-| P3 高危 | 证件号、账号密码、他人隐私 | **不入档**，提醒用户自行保管 |
+| P0 public | already-public works, public statements | archive normally |
+| P1 personal | experience, knowledge, decisions, emotion records | archive, local only |
+| P2 sensitive | financial details, health, family relationships | confirm separately once before archiving; redact when quoting in conversation |
+| P3 high-risk | ID numbers, account passwords, other people's privacy | **do not archive**; remind the user to keep it themselves |
 
-## 档案库结构（初始化即建）
+## Archive structure (create it on initialization)
 
 ```
 self-review/
-├── 项目信息.md          # 交接段+规则（复用 first-try-right 的 templates/project 规范）
+├── project-info.md          # 交接段+规则（复用 first-try-right 的 templates/project 规范）
 ├── INDEX.md             # 档案索引
 ├── profile/
 │   ├── 个人信息.md       # 基本信息、身份资料
@@ -55,11 +55,11 @@ self-review/
     └── 认知纠偏.md         # AI 观察到的认知偏差+证据（持续更新）
 ```
 
-## 复盘流程（用户发起「复盘一下我」时）
+## Review process (when the user initiates '复盘一下我' (review me))
 
-1. **读档**：先读 INDEX.md，再按需读 profile 文件（不全量读）
-2. **客观评价**：基于档案证据，指出 1-3 个**有证据支撑**的模式（优点或偏差）；每条必须引用档案出处，没有证据的直觉不许说
-3. **纠偏写入**：新发现追加到 `reviews/认知纠偏.md`，条目模板：
+1. **Read the archive**: read INDEX.md first, then read the profile files as needed (never read the whole archive)
+2. **Objective evaluation**: based on archive evidence, point out 1-3 **evidence-backed** patterns (strengths or deviations); every item must cite its archive source; intuition without evidence must not be stated
+3. **Correction write-in**: append new findings to `reviews/认知纠偏.md`, entry template:
 
 ```
 ### YYYY-MM-DD · 一句话观察
@@ -69,8 +69,8 @@ self-review/
 - 状态：待用户裁决 / 认同 / 不认同（降权，不再主动引用）
 ```
 
-4. **用户裁决**：纠偏内容只是 AI 的观察，用户可标记「不认同」；被标记的条目降权，不再主动引用
-5. **复盘存档**：本次复盘结论写入 `reviews/YYYY-MM-DD-复盘.md`，模板：
+4. **User adjudication**: correction content is only the AI's observation, and the user may mark it '不认同' (do not agree); marked entries are down-weighted and no longer cited proactively
+5. **Review archive**: write this review's conclusions into `reviews/YYYY-MM-DD-复盘.md`, template:
 
 ```
 # 复盘 YYYY-MM-DD
@@ -81,13 +81,13 @@ self-review/
 ## 下一步建议（≤3 条，可执行）
 ```
 
-## 成长追踪（可选）
+## Growth tracking (optional)
 
-用户授权后，新事件/新数据可定期补入档案（每次补入仍逐批确认）。档案随时间变厚，评价随时间变准——这是「越用越懂你」的唯一正道：**靠积累，不靠猜测**。
+With user authorization, new events/new data can be added to the archive periodically (each addition is still confirmed batch by batch). The archive grows thicker over time and the evaluation grows more accurate over time — this is the only right path to "the more it is used, the better it understands you": **rely on accumulation, not on guessing**.
 
-## 与其他技能的分工
+## Division of labor with other skills
 
-- **first-try-right**：建立档案库时按四级确认流程走（目标→路径→细化→需求卡）
-- **evidence-first**：评价/纠偏必须带档案证据，是其硬规则的典型应用场景
-- **mistake-notebook**：本技能踩的坑（如误读未授权文件）立即记录，同类坑防复发
-- **长期记忆**：档案内容**不进**长期记忆（隐私 + 配额双重原因），只记「档案库位于某路径」这一个事实，且需用户同意
+- **first-try-right**: when building the archive, follow its four-level confirmation flow (goal → path → refinement → requirement card)
+- **evidence-first**: evaluation/correction must carry archive evidence; a typical application scenario of its hard rules
+- **mistake-notebook**: pitfalls hit by this skill (e.g. misreading an unauthorized file) are recorded immediately to prevent recurrence of the same pit
+- **Long-term memory**: archive content **does not go into** long-term memory (privacy + quota, two reasons); record only the one fact "the archive library is located at a certain path", and only with the user's consent

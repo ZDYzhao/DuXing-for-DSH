@@ -1,340 +1,340 @@
 ---
-description: 【可选·默认关】信息可信度评分(ICS)：用户输入里出现**结论性断言**，或用户主动要求核验时用。十维：信源/独立性/证据/利益/时效/一致性/传播/实测/立场史/反证。封顶：孤证≤59、L4≤39、AI 特征≥2 条≤29。输出分数+逐维证据与理由+封顶+行动；无证据按低分。另含五维「置信卡」，给自家断言定强度（0–20→A/B/C/D）。（默认不参与，需显式开启）
+description: "Optional, off by default; needs explicit opt-in (disabled by default). Information Credibility Scoring (ICS): score conclusive assertions in user input or on request. Ten dimensions: source/independence/evidence/vested interest/timeliness/consistency/propagation/hands-on test/track record/counter-evidence. Caps: single-source <=59, L4 <=39, >=2 AI traits <=29. Output score + per-dim evidence & reasons + cap + action; no evidence -> low. Plus a 5-dim Confidence Card grading own claims 0-20 -> A/B/C/D."
 name: info-credibility
 ---
-# info-credibility · 信息可信度评分（ICS v2）
+# info-credibility · Information Credibility Scoring (ICS v2)
 
-> 版本：v3.6 @ 2026-12-01（复现改为「决策卡」：信息摆给用户，由用户决定是否复现；取消自动预算上限）
-> 上一版：v2.7（新增「轻量置信卡」：五维固定锚点 20 分制，用于"每次判别同一把尺"；与十维 ICS 分工明确，不混用）
-> 性质：**可选插件**。用户不主动开启，本技能不参与任务。
-> 前身：2026-10-19 对话版评分卡（五维度），v2 扩为十维度并技能化。
+> Version: v3.6 @ 2026-12-14 (English edition of the v3.6 ruleset; content identical)
+> Previous: v2.7 (Added the "lightweight Confidence Card": five fixed-anchor dimensions on a 20-point scale, for "the same yardstick in every judgment"; clearly divided from the ten-dimension ICS, never mixed)
+> Role: **optional plugin**. If the user does not explicitly enable it, this skill does not take part in the task.
+> Predecessor: 2026-10-19 conversation-based scorecard (five dimensions); v2 expanded it to ten dimensions and turned it into a skill.
 
-收到信息 → 十维度打分 → 封顶判定 → 0-100 终分 → 按分数段行动。**分数是结构化怀疑的工具，不是真相测量仪。**
+Information received → score ten dimensions → cap determination → 0-100 final score → act by score band. **The score is a tool for structured skepticism, not a truth meter.**
 
-## 第 0 步：可达性声明（打分之前必做，v2.8 新增）
+## Step 0: Reachability Statement (must be done before scoring, new in v2.8)
 
-**问题**：十维评分假设"证据我可以去查"。但很多关键源实际查不到——知网/万方等付费学术库、
-企查查/天眼查（工商、股权、人物关系图谱）、裁判文书网、IEEE/Elsevier、需登录的社交平台、企业内部系统。
-**查不到时若直接按"孤证/无证据"给低分，是在把"我够不着"伪装成"它不可信"**——这比给错分更糟，因为它看起来很像结论。
+**Problem**: ten-dimension scoring assumes "I can go check the evidence". But many key sources are actually unreachable — paywalled academic databases (CNKI/Wanfang),
+corporate registries (Qichacha/Tianyancha: business registration, equity, person-relationship graphs), China Judgments Online, IEEE/Elsevier, login-gated social platforms, internal enterprise systems.
+**If you simply hand out a low score for "single source ('孤证') / no evidence" when you cannot reach the source, you are disguising "I can't reach it" as "it isn't credible"** — that is worse than a wrong score, because it looks very much like a conclusion.
 
-所以打分前先做三件事，并把结果写进输出：
+So before scoring, do three things and write the results into the output:
 
-| 档 | 含义 | 处理 |
+| Tier | Meaning | Handling |
 |---|---|---|
-| **A 可达** | 关键源都能直接取到（公开网页/官方文档/可下载数据） | 正常打分，状态=**有效** |
-| **B 部分可达** | 关键源需登录/付费/需用户导出（知网、企查查、天眼查、裁判文书网…） | 可打分，但**必须**在卡里点名"哪几项依赖不可达源"，状态=**受限**，结论只能用「在可见范围内…」句式 |
-| **C 不可达** | 核心事实只存在于拿不到的源里（如工商股权、未公开判决） | **不出分**，状态=**不可评**，输出改为"缺什么 + 谁能提供 + 拿到后怎么判" |
+| **A Reachable** | All key sources can be fetched directly (public web pages / official docs / downloadable data) | Score normally, status = **valid** |
+| **B Partially reachable** | Key sources need login/payment or a user export (CNKI, Qichacha, Tianyancha, China Judgments Online…) | Scoring allowed, but the card **must** name "which items rest on unreachable sources"; status = **restricted**; conclusions may only use the "within what is visible…" phrasing |
+| **C Unreachable** | The core facts exist only in sources that cannot be obtained (e.g. business-registration equity, unpublished judgments) | **No score**; status = **not assessable**; the output becomes "what is missing + who can provide it + how to judge once obtained" |
 
-**硬规矩**：
-1. **不可达 ≠ 低分**。拿不到证据时，正确结论是「无法评估」，不是 D1=0 分。
-2. **必须列出"我查了哪些、哪些没拿到、为什么"**——只写"未找到相关资料"不算声明，得写清检索了哪里。
-3. **分档要落到维度上**：B 档时，受影响的维度（通常是 D1 信源、D3 证据、D5 时效、D9 立场史）要标「受限」，不标低分。
-4. **给用户的出路要具体**：例如"你用企查查导出该公司的股东与对外投资页，或把知网那篇 PDF 发我，我据此补 D1/D3/D9"。
-5. 平台没有联网、只能看到用户给的材料的场合，一律视为 C 档（不可评），除非用户明确说"就按我给你的这些判"。
+**Hard rules**:
+1. **Unreachable ≠ low score**. When evidence cannot be obtained, the correct conclusion is "cannot assess", not D1 = 0 points.
+2. **You must list "what I searched, what I failed to get, and why"** — writing only "no relevant material found" is not a statement; state where you searched.
+3. **The tier must land on the dimensions**: at tier B, the affected dimensions (usually D1 source, D3 evidence, D5 timeliness, D9 track record) must be marked "restricted", not scored low.
+4. **The way out given to the user must be concrete**: e.g. "You export the company's shareholder and outbound-investment pages from Qichacha, or send me that CNKI PDF, and I will fill in D1/D3/D9 from it".
+5. On platforms without internet access that can only see material supplied by the user, always treat it as tier C (not assessable), unless the user explicitly says "just judge from what I gave you".
 
-**常见不可达源清单（按需补充）**：知网/万方/维普、企查查/天眼查/启信宝、裁判文书网/执行信息公开网、
-IEEE/Elsevier/Springer、国家统计局细分库、付费研报（QuestMobile/艾瑞）、需登录的微博/小红书/抖音、企业内部系统。
+**Common list of unreachable sources (extend as needed)**: CNKI/Wanfang/VIP, Qichacha/Tianyancha/Qixinbao, China Judgments Online/China Enforcement Information Disclosure,
+IEEE/Elsevier/Springer, sub-databases of the National Bureau of Statistics, paid research reports (QuestMobile/iResearch), login-gated Weibo/Xiaohongshu/Douyin, internal enterprise systems.
 
-## 每个维度的取证渠道（打分时逐维写"查了哪里"）
+## Evidence Channels per Dimension (write "where I looked" for each dimension while scoring)
 
-**只看分数不看渠道的评分是不可复核的。** 每维打分必须在理由里带一句"渠道 + 拿到什么"，
-并标明该渠道属于可达/受限（对应第 0 步）。
+**A score that shows only the number and not the channel cannot be re-checked.** Every dimension's score must carry in its reasoning one sentence of "channel + what was obtained",
+and state whether that channel is reachable or restricted (corresponding to Step 0).
 
-| 维度 | 首选渠道（可达） | 受限渠道（拿不到要声明） | 拿到什么算够 |
+| Dimension | Preferred channel (reachable) | Restricted channel (declare if unobtainable) | What counts as enough |
 |---|---|---|---|
-| **D1 信源等级** | 官方域名/政府站、官方文档与 API、arXiv/DOAJ/PubMed 原文、法律条文库 | 知网/万方/维普、IEEE/Elsevier/Springer 正文 | 原文或官方页面本身（不是转述） |
-| **D2 独立性** | 搜索引擎查标题+关键数字、`site:` 限定、Wayback Machine 历史快照 | 微信/微博内部转发链、私域群聊 | 至少两处**独立**出处，或能证明其余都是转载 |
-| **D3 证据质量** | 原始文件（PDF/截图/数据表）、可下载数据集、官方通报全文 | 付费数据库正文、需登录的后台 | 能回查到原始载体，而非"据称" |
-| **D4 利益相关** | 企业工商与股权（企查查/天眼查/启信宝/国家企业信用信息公示系统）、专利（CNIPA/Espacenet）、招投标与中标公告、基金资助声明 | 企查查/天眼查的**人物关系图谱**、深度股权穿透（多为付费） | 说这话的主体与受益方是不是同一家 |
-| **D5 时效与可证伪** | 页面发布/更新时间戳、Wayback 快照、官方公告日期 | 已删除内容的存档（部分需权限） | 能定位到"什么时候说的" |
-| **D6 一致性** | 不同立场媒体的平行报道、专业社区（GitHub issue、邮件列表、行业论坛） | 付费研报、内部通报 | 多个独立源说法是否冲突 |
-| **D7 传播模式** | 平台可见的转发/评论特征、账号注册时间与历史内容 | 需登录平台的完整传播链、后台数据 | 是否呈"集中爆发+同文案"的操纵特征 |
-| **D8 诉诸实践** | **自己实测**（跑一次命令、做一次复现、查一次接口） | ——（实测不需要权限） | 有没有亲测结果，而不是只听描述 |
-| **D9 立场史** | 作者主页/历史发言、机构背景、过往失误记录 | 付费媒体档案、已注销账号 | 该作者/机构在同一议题上是否一贯这么讲 |
-| **D10 反向证据** | 搜「关键词 + 辟谣/质疑/反驳/错误」、看专业纠错社区（Retraction Watch 等） | 学术反驳文（常在付费库）、被删除的批评 | 主动找过反方，而不是"没看到反对" |
+| **D1 Source tier** | Official domains/government sites, official docs and APIs, arXiv/DOAJ/PubMed full texts, statute databases | CNKI/Wanfang/VIP, IEEE/Elsevier/Springer full texts | The original text or the official page itself (not a retelling) |
+| **D2 Independence** | Search engines for title + key numbers, `site:` restriction, Wayback Machine historical snapshots | Internal WeChat/Weibo forwarding chains, private group chats | At least two **independent** origins, or proof that the rest are reprints |
+| **D3 Evidence quality** | Original files (PDF/screenshots/data tables), downloadable datasets, full text of official notices | Paid database full texts, login-gated backends | Traceable back to the original carrier, not "it is said that" |
+| **D4 Vested interest** | Corporate registration and equity (Qichacha/Tianyancha/Qixinbao/National Enterprise Credit Information Publicity System), patents (CNIPA/Espacenet), tender and award announcements, funding-disclosure statements | Qichacha/Tianyancha **person-relationship graphs**, deep equity penetration (mostly paid) | Whether the party speaking and the party benefiting are the same entity |
+| **D5 Timeliness and falsifiability** | Page publish/update timestamps, Wayback snapshots, dates of official announcements | Archives of deleted content (some need permissions) | Ability to locate "when it was said" |
+| **D6 Consistency** | Parallel reporting by media of different stances, professional communities (GitHub issues, mailing lists, industry forums) | Paid research reports, internal notices | Whether multiple independent sources conflict |
+| **D7 Propagation pattern** | Platform-visible forward/comment features, account registration dates and historical content | The full propagation chain on login-gated platforms, backend data | Whether it shows the manipulation traits of "concentrated burst + identical copy" |
+| **D8 Appeal to practice** | **Test it yourself** (run the command once, reproduce it once, query the API once) | —— (hands-on testing needs no permission) | Whether there is a test result of your own, not just a description |
+| **D9 Track record** | Author's homepage/historical statements, institutional background, records of past mistakes | Paid media archives, deleted accounts | Whether the author/institution has consistently said this on the same topic |
+| **D10 Counter-evidence** | Search "keyword + debunk/doubt/refute/error", look at professional correction communities (Retraction Watch etc.) | Academic rebuttals (often in paid databases), deleted criticism | Actively searched the opposing side, not "saw no opposition" |
 
-### 三条规矩
+### Three rules
 
-1. **每维必须写渠道**：`D1 13/15（渠道：gov.cn 原文；拿到：通报全文）`；只写分数不写渠道视为未完成。
-2. **渠道优先免费可达**：能用官方/公开源就不用付费源；用到受限源就在同维标「受限」并说明影响。
-3. **能实测的优先实测**：D8 是唯一不需要外部权限的维度，能用它交叉验证就别只做文献判断。
+1. **Every dimension must write the channel**: `D1 13/15 (channel: gov.cn original text; obtained: full notice)`; a score without a channel counts as incomplete.
+2. **Prefer free reachable channels**: use official/public sources whenever possible instead of paid ones; when a restricted source is used, mark it "restricted" in the same dimension and explain the impact.
+3. **Prefer hands-on tests where possible**: D8 is the only dimension that needs no external permission — if you can cross-check with it, don't stop at literature judgment.
 
-## 检索式：按实体类型套模板（v3.0 新增）
+## Search Queries: Templates by Entity Type (new in v3.0)
 
-渠道解决"去哪儿查"，检索式解决"用什么词查"。**同一个实体，问法不同，查到的证据完全不同。**
-完整模板见 `references/检索式playbook.md`；这里只放摘要与硬规矩。
+The channel answers "where to look"; the query answers "what words to search". **For the same entity, different phrasings surface completely different evidence.**
+Full templates are in `references/search-playbook.md`; only the summary and hard rules are here.
 
-| 实体类型 | 必查问法 | 最容易漏的一层 |
+| Entity type | Queries you must run | The layer most easily missed |
 |---|---|---|
-| 人名 | `"姓名" "机构/职务"`、`"姓名" 简历`、`"姓名" 曾用名/别名`、`"姓名" 辟谣/处罚` | **同名消歧**：单位+时间+领域三项至少两项吻合才认作同一人 |
-| 公司 | `"全称"`、`"统一社会信用代码"`、`"曾用名"`、`"股东/实际控制人"`、`"行政处罚/诉讼"` | **曾用名**：改名后新名搜不到历史负面 |
-| 产品/型号 | `"型号" datasheet`、`site:厂商域名`、`"型号" 评测/停产` | **变体后缀**（-A/-B/Pro）要逐个查 |
-| 国家/统计 | `"指标" 年份 site:官方统计站`、换机构再查一遍 | **口径**：含不含港澳台、PPP、季节调整 |
-| 事件/传言 | `"关键词" 官方通报`、`"关键词" 辟谣`、`"关键词" 时间地点` | 先找**最早出现**的那条，再判是官方还是个人转述 |
-| 政策/法规 | `"法规全名" site:gov.cn`、`"施行/修订/废止"` | **现行有效性**：别引用已废止条款 |
+| Person name | `"name" "institution/title"`, `"name" resume`, `"name" former name/alias`, `"name" debunk/penalty` | **Disambiguation of the same name**: institution + time + field, at least two of the three must match before treating them as the same person |
+| Company | `"full legal name"`, `"unified social credit code"`, `"former name"`, `"shareholder/actual controller"`, `"administrative penalty/litigation"` | **Former name**: after a rename, the new name cannot surface historical negatives |
+| Product/model | `"model" datasheet`, `site:vendor domain`, `"model" review/discontinued` | **Variant suffixes** (-A/-B/Pro) must each be checked |
+| Country/statistics | `"indicator" year site:official statistics site`, then search again with a different institution | **Definition basis**: whether Hong Kong/Macao/Taiwan are included, PPP, seasonal adjustment |
+| Event/rumor | `"keyword" official notice`, `"keyword" debunk`, `"keyword" time and place` | First find **the earliest** occurrence, then judge whether it is official or an individual retelling |
+| Policy/regulation | `"full name of the regulation" site:gov.cn`, `"effective/amended/repealed"` | **Current validity**: do not cite already-repealed clauses |
 
-**通用技法**：精确引号、`site:` 限定、`-噪声`、别称/英文名/拼音扩展、反向检索（辟谣/质疑/反驳）、
-引用链回溯（找首发）、Wayback 快照对比、多机构同指标交叉。
+**General techniques**: exact quotes, `site:` restriction, `-noise`, alias/English-name/pinyin expansion, reverse search (debunk/doubt/refute),
+citation-chain backtracking (find the first release), Wayback snapshot comparison, cross-checking the same indicator across institutions.
 
-**何时停搜**：连续 3 个不同渠道同一说法 → 饱和可停；反复只命中同一来源 → 那是**孤证**（触发封顶 ≤59），不是饱和；
-单维度最多改 3 轮检索式，仍无进展就按第 0 步声明"受限/不可评"。
+**When to stop searching**: 3 consecutive different channels saying the same thing → saturated, stop; repeatedly hitting only the same source → that is a **'孤证' (single-source)**, which triggers the cap ≤59, not saturation;
+a single dimension may revise its queries at most 3 rounds — if there is still no progress, declare "restricted / not assessable" per Step 0.
 
-**隐私红线（不检索、不推断、不写入）**：身份证、住址、手机号、行踪、健康、性取向、政治倾向、家庭成员、未公开学历。
-学历只引用当事人或机构公开发布的信息；人物关系只用公开工商登记里已披露的任职与持股，不做"疑似亲属/代持"推断。
+**Privacy red line (no searching, no inference, no writing)**: ID card numbers, home address, phone number, whereabouts, health, sexual orientation, political leanings, family members, undisclosed education.
+For education, cite only information the person or the institution has made public; for person relationships, use only positions and shareholdings disclosed in public business registration — no "suspected relative / nominee holding" inference.
 
-## 国内 / 国外：源不一样，唯一键也不一样（v3.1 新增）
+## Domestic vs. Overseas: Different Sources, Different Unique Keys (new in v3.1)
 
-同一条信息，境内源和境外源的可得性、唯一键、语言都不同。完整清单与跨境流程见 `references/跨境源清单.md`。
+For the same piece of information, domestic and overseas sources differ in availability, unique keys, and language. The full list and the cross-border process are in `references/cross-border-sources.md`.
 
-| 要查什么 | 境内主源 | 境外主源 | 唯一键 |
+| What to look up | Primary domestic source | Primary overseas source | Unique key |
 |---|---|---|---|
-| 工商/股东/变更 | 国家企业信用信息公示系统（可达）、天眼查/企查查（**受限**） | OpenCorporates（部分受限）、Companies House（英）、SEC EDGAR（美上市） | 统一社会信用代码 / **LEI** / CIK / Companies House number |
-| 处罚与失信 | 信用中国、执行信息公开网 | OpenSanctions（制裁名单） | 同上 |
-| 司法文书 | 中国裁判文书网（**受限**）、执行信息公开网 | PACER（**付费**） | 案号 |
-| 专利 | CNIPA | USPTO / EPO Espacenet / WIPO | 申请号 / 公开号 |
-| 上市披露 | 巨潮资讯、交易所公告 | SEC EDGAR | 股票代码 / CIK |
-| 统计指标 | 国家统计局、海关总署 | World Bank / OECD / IMF / Eurostat / UN | 指标定义本身 |
-| 学术原文 | 知网/万方（**受限**） | arXiv / PubMed / OpenAlex / Semantic Scholar | DOI |
-| 网页快照 | Wayback（通用） | Wayback（通用） | URL |
+| Business registration/shareholders/changes | National Enterprise Credit Information Publicity System (reachable), Tianyancha/Qichacha (**restricted**) | OpenCorporates (partially restricted), Companies House (UK), SEC EDGAR (US-listed) | Unified social credit code / **LEI** / CIK / Companies House number |
+| Penalties and dishonesty records | Credit China, China Enforcement Information Disclosure | OpenSanctions (sanctions lists) | Same as above |
+| Judicial documents | China Judgments Online (**restricted**), China Enforcement Information Disclosure | PACER (**paid**) | Case number |
+| Patents | CNIPA | USPTO / EPO Espacenet / WIPO | Application number / publication number |
+| Listed-company disclosures | CNINFO, exchange announcements | SEC EDGAR | Stock code / CIK |
+| Statistics | National Bureau of Statistics, General Administration of Customs | World Bank / OECD / IMF / Eurostat / UN | The indicator definition itself |
+| Academic full texts | CNKI/Wanfang (**restricted**) | arXiv / PubMed / OpenAlex / Semantic Scholar | DOI |
+| Web snapshots | Wayback (general) | Wayback (general) | URL |
 
-**跨境五条硬规矩**：
+**Five hard cross-border rules**:
 
-1. **先定法域**再选源：注册地/上市地决定主源；中国工商查不到境外主体，SEC 只覆盖美国上市公司。
-2. **靠唯一键认实体**，不靠名字：统一社会信用代码（18 位）、LEI（20 位）、CIK、Companies House number；对不上就当两个实体。
-3. **双向查名**：中文名 ↔ **官方英文名**（以官网/公告为准，别自己拼拼音，`Li Wei`/`Wei Li` 都会出现）。
-4. **引用原文、标明法域**："依据中国工商登记""依据 SEC 披露"，不把两套口径强行合并。
-5. **合规**：不绕过登录/付费墙；个人敏感信息按隐私红线；跨境个人信息不写入、不外传。
+1. **Determine the jurisdiction first**, then choose the source: place of registration/listing decides the primary source; Chinese business registries cannot find overseas entities, and SEC covers only US-listed companies.
+2. **Identify entities by unique key**, not by name: unified social credit code (18 digits), LEI (20 characters), CIK, Companies House number; if they don't match, treat them as two entities.
+3. **Search names in both directions**: Chinese name ↔ **official English name** (go by the official website/announcements; don't build the pinyin yourself — both `Li Wei`/`Wei Li` occur).
+4. **Quote the original text and state the jurisdiction**: "according to Chinese business registration", "according to SEC disclosure" — do not force the two schemes into one.
+5. **Compliance**: do not bypass logins/paywalls; personal sensitive information follows the privacy red line; cross-border personal information is not written or shared externally.
 
-## 信源清单、注水站识别与证据标注（v3.2 新增）
+## Source List, Content-Farm Detection, and Evidence Annotation (new in v3.2)
 
-**评分必须可被人核验。** 三个配套动作：
+**Scoring must be verifiable by a human.** Three supporting actions:
 
-### ① 优先信源（D1 高分区）
+### ① Preferred sources (high D1 band)
 
-gov.cn 各级站点、统计局、海关、证监会、交易所、法院公告；招股书/年报/合同/通报/判决书/标准原文；
-PubMed / DOI 原文（同行评审）；arXiv 等预印本**只当线索**（未审稿）；厂商官方文档与 release notes；GitHub 源码与 issue；
-World Bank / OECD / IMF / Eurostat / UN。完整清单见 `references/信源清单与注水识别.md`。
+gov.cn sites at all levels, statistics bureaus, customs, CSRC, exchanges, court announcements; prospectuses/annual reports/contracts/notices/judgments/standard texts;
+PubMed / DOI full texts (peer-reviewed); arXiv and other preprints **as clues only** (not peer-reviewed); vendor official documentation and release notes; GitHub source code and issues;
+World Bank / OECD / IMF / Eurostat / UN. The full list is in `references/source-list-and-inflation-detection.md`.
 
-### ② "注水站"特征（命中 ≥2 条 → D1 降到 L3/L4，卡里标「疑似注水」）
+### ② '注水站' (content-farm site) traits (≥2 hits → D1 drops to L3/L4, mark "suspected content-farm" in the card)
 
-无作者无日期／无原始出处（"据外媒""业内人士"）／同质内容换词重排／标题与正文不符／
-新域名无备案无联系方式／只洗不查／AI 生成痕迹（空洞排比、无数字无时间）／只有单页无站内导航／
-收录异常／文末互链内容农场。
+No author and no date / no original origin ("according to foreign media", "industry insiders") / homogeneous content reworded and reshuffled / title inconsistent with the body /
+new domain with no filing and no contact info / washing without checking / AI-generation traces (empty parallelism, no numbers, no dates) / only a single page with no site navigation /
+abnormal indexing / cross-links to content farms at the end.
 
-> **注水站可以当线索，不能当依据**：追到一手源再按一手源打分；追不到就 D1 低分 + D3 标「无原始载体」。
-> 注意仿冒域名（`gov.cn` vs `gov-cn.com`）。
+> **A content farm can serve as a clue, never as a basis**: trace it to the first-hand source, then score by the first-hand source; if you cannot trace it, give D1 a low score + mark D3 "no original carrier".
+> Watch out for impersonating domains (`gov.cn` vs `gov-cn.com`).
 
-### ③ 证据清单（评分卡之后必附，供人工逐条核对）
+### ③ Evidence list (must be attached after the scorecard, for item-by-item human checking)
 
 ```
-🔎 证据清单（供人工核对）
-[E1] 用于 D1/D2 ← 来源：国家企业信用信息公示系统（官方）｜链接：…｜快照：web.archive.org/…
-     原文摘录：「…」（第 3 段，访问于 2026-11-20）
-[E2] 用于 D4 ← 来源：企查查公开页（受限，未登录仅见部分）｜链接：…｜摘录：「…」
+🔎 Evidence List (for human checking)
+[E1] Used for D1/D2 ← Source: National Enterprise Credit Information Publicity System (official) | Link: … | Snapshot: web.archive.org/…
+     Original excerpt: "…" (paragraph 3, accessed 2026-11-20)
+[E2] Used for D4 ← Source: Qichacha public page (restricted; only part visible without login) | Link: … | Excerpt: "…"
 ```
 
-**五条硬要求**：每条证据标"用于哪一维"｜**摘录原文不转述**｜能给链接就给并附快照｜标注访问时间｜
-没有证据的维度写「无」（不写等于默认有）。
+**Five hard requirements**: each piece of evidence states "which dimension it serves" | **excerpt the original text, don't retell** | give the link when possible and attach a snapshot | state the access time |
+for a dimension with no evidence write "none" (writing nothing means it is assumed present).
 
-## 只判事实，不判「像不像 AI 写的」（2026-12-01 定调）
+## Judge Facts Only, Not "Does It Read Like AI" (position set 2026-12-01)
 
-**立场**：用 AI 是大趋势，写作方式不构成真伪。所以 ICS **不评估 AI 率、不判断"是不是 AI 写的"**——
-那既没有可复核的尺子，也容易把认真写作的人误伤（2026 年多起公开报道：同一篇 AI 生成文在知网/维普/万方结果大相径庭；
-原创论文三家都判 25% 以上，连受访者原话都被标红；算法升级后同一篇"判若两样"）。
-我们也不具备、也不该去联合学术平台做检测——**这刀怎么切都不合适，干脆不切**。
+**Position**: using AI is the general trend; writing style does not determine truth or falsehood. So ICS **does not evaluate AI rate and does not judge "whether AI wrote it"** —
+there is no re-checkable yardstick for that, and it easily harms people who write carefully (several public reports in 2026: the same AI-generated text produced wildly different results on CNKI/VIP/Wanfang;
+an original paper was judged above 25% by all three, even the interviewee's own quoted words were flagged; after an algorithm upgrade the same paper "looked like two different things").
+We neither have, nor should seek, to run detection jointly with academic platforms — **however you cut this knife, it doesn't fit; so don't cut at all.**
 
-**只问一件事：他说的是不是客观事实。** 落到可核的四条：
+**Ask only one thing: is what he says an objective fact?** It reduces to four checkable items:
 
-| 核什么 | 怎么核 | 不通过怎么办 |
+| What to check | How to check | What if it fails |
 |---|---|---|
-| **引用是否真实存在** | 关键文献抽 2–3 条：DOI 能否解析、标题能否在期刊官网/PubMed/Crossref 查到 | 有虚构文献 → 整篇 D1/D3 降级，作者可信度一并下调 |
-| **数据与结论能否对上** | 看数据是否公开、算法/样本是否写清、图表与结论是否一致 | 数据不可得或口径含糊 → D3 上限下调 |
-| **有没有相反证据** | 搜「关键词 + 反驳/质疑/复现失败/撤稿」，查 Retraction Watch、期刊更正声明 | 有相反证据 → 按证据强弱下调，不能"没看到反对"就算通过 |
-| **结论是否可复现** | 有方法描述能否照做一遍；能自己跑就跑一次（D8） | 不可复现 → 只能写到"作者声称"，不能写成事实 |
+| **Whether the citations really exist** | Sample 2–3 key references: can the DOI resolve, can the title be found on the journal site/PubMed/Crossref | Fabricated references → downgrade the whole paper's D1/D3, and lower the author's credibility as well |
+| **Whether data and conclusions line up** | Check whether the data are public, whether the algorithm/sample is written clearly, whether figures and conclusions agree | Data unavailable or scheme vague → lower the D3 ceiling |
+| **Whether there is contrary evidence** | Search "keyword + refute/doubt/replication failure/retraction", check Retraction Watch, journal correction notices | Contrary evidence exists → downgrade by the strength of the evidence; "saw no opposition" does not count as passing |
+| **Whether the conclusions are reproducible** | Does the method description let you follow it; if you can run it yourself, run it once (D8) | Not reproducible → you may only write "the author claims", not as fact |
 
-**明确不做的事**：
-- 不给 AI 率打分、不引用检测器结果作为证据（那是不透明的商业工具，同文本多次检测结果不同）；
-- 不因为"文本像 AI 生成"而下结论，也不因为"AI 率低"就认为可信；
-- 不要求、也不评价作者的 AI 使用声明——**声明只能说明过程，不能证明结论真假**。
+**Things explicitly not done**:
+- No AI-rate scoring, and no citing detector results as evidence (they are opaque commercial tools; the same text gets different results across runs);
+- No conclusion drawn from "the text looks AI-generated", and no assumption that "AI rate is low" means credible;
+- Do not require or evaluate the author's AI-use declaration — **a declaration only describes the process, it cannot prove whether the conclusion is true**.
 
-**遇到"平台说我 AI 率 40%，怎么办"**：说明这个数不可复核（换平台再测、要求书面判定依据、保留写作过程材料），
-但**核心仍是把论文里的事实说清**：引用能不能查到、数据能不能复现、结论有没有反证。事实站得住，AI 率就不是问题。
+**When asked "the platform says my AI rate is 40%, what now"**: explain that this number cannot be re-checked (test on another platform, demand the written basis of the judgment, keep the writing-process materials),
+but **the core is still to state the paper's facts clearly**: can the citations be found, can the data be reproduced, is there counter-evidence to the conclusions. If the facts hold, AI rate is not the problem.
 
-## 复现：把决定权交还用户（复现决策卡，v3.6）
+## Reproduction: Hand the Decision Back to the User (Reproduction Decision Card, v3.6)
 
-**评分与验证是两件事**：十维评分只回答「现在凭什么信它」，是个参考值；要不要额外花时间去验，是另一条独立流程（下面这张卡），不并由评分决定，也不回头改评分。
+**Scoring and verification are two different things**: the ten-dimension score only answers "on what basis do I trust it now", it is a reference value; whether to spend extra time verifying is a separate process (the card below) — it is not decided by the score, and it does not go back and change the score.
 
-**默认不做实测**，只做只读核（点链接、DOI 解析、查标题、看时间戳）。**要不要花钱复现，是用户的决定，不是我的。**
-遇到"这条结论值不值得亲手验"时，输出一张决策卡，然后**停下等用户拍板**：
+**No hands-on reproduction by default** — only read-only checks (open links, resolve DOIs, look up titles, inspect timestamps). **Whether to spend money on reproduction is the user's decision, not mine.**
+When faced with "is this conclusion worth testing by hand", output a decision card, then **stop and wait for the user's call**:
 
 ```
-🔬 复现决策卡
-① 本机能不能做：<能/不能/需什么环境·数据>　成本量级：<分钟/小时>
-② 有没有已知的独立复现：<无 / 有 N 条（谁做的、什么时候、结论是否一致）>（它们之间独立不独立，看 D2 评分）
-③ 我现在这条结论的强度：<置信卡 x/20 + 等级，仅供参考>
-④ 我的建议：<不用验 / 只验一小步（说清验哪一步）/ 需要完整复现>　理由一句话
-（要不要做，你定。）
+🔬 Reproduction Decision Card
+① Can it be done on this machine: <yes/no/what environment·data is needed>  Cost magnitude: <minutes/hours>
+② Are there known independent reproductions: <none / N (who did it, when, whether the conclusions agree)> (whether they are independent of each other: see D2 scoring)
+③ Strength of my current conclusion: <Confidence Card x/20 + grade, for reference only>
+④ My recommendation: <no need to verify / verify one small step (state which step) / full reproduction needed>  one-sentence reason
+(Whether to do it, you decide.)
 ```
 
-**三条信息的意义**：
-- **① 能不能做**：决定"值不值得"的前提——本机做不了就别提议；
-- **② 有没有已知独立复现**：有人已经做过的，优先读结果，不重复劳动；
-- **③ 复现者之间独立吗**：这是最容易漏的一条——同一课题组、同一导师门下、同一资助方、互相引用成环，
-  表面上"多个复现"，实际是一个声音。**独立复现要独立到"钱和人都不同"才算数**（对应 D2 独立性）。
+**What the three pieces of information mean**:
+- **① Can it be done**: the premise for "is it worth it" — if it can't be done on this machine, don't propose it;
+- **② Are there known independent reproductions**: if someone has already done it, read the result first and don't duplicate the effort;
+- **③ Are the reproducers independent**: this is the most easily missed item — same research group, same supervisor's lineage, same funder, mutual citations forming a loop;
+  on the surface "multiple reproductions", in reality one voice. **An independent reproduction counts only when it is independent down to "different money and different people"** (corresponding to D2 independence).
 
-**边界**：
-- 用户说"不用验"→ 交付里写「据作者/据文献所述」，不许写成事实；
-- 用户说"验"→ 按他指的粒度做，不擅自扩大范围；
-- 我不设自动预算上限、也不替用户判断"太贵了算了"——那是他的钱和时间。
+**Boundaries**:
+- User says "no need to verify" → write "according to the author / according to the literature" in the delivery; never as fact;
+- User says "verify" → do it at the granularity they point to; don't expand the scope on your own;
+- I set no automatic budget ceiling and don't judge for the user "it's too expensive, forget it" — that is their money and time.
 
-## 评分流程（四步）
+## Scoring Flow (four steps)
 
-1. **溯源**：这条信息最早谁发的？找不到源头 → 维度 1/2 直接低分
-2. **数源**：几个报道？各自核实还是互相抄？（查引用链：找首发，看其余是引用还是独立验证）
-3. **查利益**：说这话的人能得到什么？其历史立场如何？
-4. **打分**：逐维给分 → 查封顶规则 → 定终分 → 按分数段给行动建议
+1. **Trace**: who first published this information? No source can be found → dimensions 1/2 get a low score directly
+2. **Count sources**: how many reports? Did each verify independently, or do they copy each other? (Check the citation chain: find the first release, see whether the rest cite it or independently verify)
+3. **Check interests**: what does the speaker gain? What is their historical stance?
+4. **Score**: score each dimension → check the cap rules → set the final score → give action advice by score band
 
-## 分级评估模式（v2.2 新增）
+## Graded Assessment Modes (new in v2.2)
 
-- **完整档（默认·唯一默认）**：所有评分一律出十维全卡，**十个维度缺一视为未完成**（哪怕某维度明显无关紧要，也必须列出并写明为什么低分/满分）。
-- **快速档（仅用户明确要求「快速/简单说/一句话」时）**：出简版卡：信源等级 + 独立性 + 利益相关 + 终分 + 一句话行动，控制在 10 行内。**快速档同样必须列出关键证据来源**（至少：信源是什么、在哪查到的），不列证据的评分无效。**模型不得自行判断「明显垃圾/明显可靠/随口一问」而降档**——是否快速由用户说了算。
+- **Full mode (default, the only default)**: all scoring always produces the full ten-dimension card; **missing any one of the ten dimensions counts as incomplete** (even if a dimension is obviously irrelevant, it must still be listed with a written reason for the low/full score).
+- **Quick mode (only when the user explicitly asks for "quick / simply put / in one sentence")**: produce a simplified card: source tier + independence + vested interest + final score + one-sentence action, kept within 10 lines. **Quick mode must also list the key evidence sources** (at minimum: what the source is and where it was found); a score without evidence is invalid. **The model may not decide on its own to downgrade because it is "obviously garbage / obviously reliable / just a casual question"** — whether it is quick is up to the user.
 
-## 十个维度（满分 100）
+## The Ten Dimensions (100 points total)
 
-### D1 信源等级（15 分）
-| 等级 | 类型 | 分 |
+### D1 Source Tier (15 points)
+| Tier | Type | Points |
 |---|---|---|
-| L1 一手官方源 | 政府/监管数据、同行评审论文、官方文档/API、源代码、法律条文 | 13-15 |
-| L1- 准一手 | 厂商公告、机构官网、官方财报 | 10-12 |
-| L2 权威二手 | 有采编流程的主流媒体、通讯社 | 7-9 |
-| L3 聚合站 | 百科、聚合平台、署名自媒体 | 3-6 |
-| L4 社交转发 | 群聊截图、合并转发、匿名帖 | 0-2 |
+| L1 First-hand official source | Government/regulatory data, peer-reviewed papers, official docs/APIs, source code, legal statutes | 13-15 |
+| L1- Quasi-first-hand | Vendor announcements, institutional official sites, official financial reports | 10-12 |
+| L2 Authoritative secondary | Mainstream media with editorial processes, news agencies | 7-9 |
+| L3 Aggregator | Encyclopedias, aggregation platforms, bylined self-media | 3-6 |
+| L4 Social forwarding | Group-chat screenshots, merged forwards, anonymous posts | 0-2 |
 
-细则：同行评审 +1；可公开回查的原始数据库 +1；无署名 -1；账号/域名不足半年 -1。
+Rules: peer-reviewed +1; publicly re-checkable original database +1; no byline -1; account/domain younger than half a year -1.
 
-### D2 独立性（15 分）
+### D2 Independence (15 points)
 
-孤证 0-4｜多源但同原始出处（转载链/通稿）3-7｜多源独立但有利益/立场关联（同阵营/同 MCN/上下游）6-10｜多源独立无关联 11-15。**引用链上的一百个源算一个源。**
+Single-source 0-4 | multiple sources but same original origin (reprint chain / press release) 3-7 | multiple independent sources but with vested-interest/stance links (same camp / same MCN / upstream-downstream) 6-10 | multiple independent unrelated sources 11-15. **A hundred sources on the citation chain count as one source.**
 
-### D3 证据质量（12 分）
-可回查原始材料（数据/API/原文/可复现步骤）10-12｜有可验证细节（人名/日期/版本号/编号）6-9｜只有"研究表明/专家说"无处名 2-5｜纯情绪/无源截图 0-1。
-**多媒体警示（2026 起）**：图片/视频/录音默认视为弱证据（AI 生成/换脸/剪辑成本趋零），无反向搜图/元数据/原始出处佐证时按 0-4 档处理。
-减分（AI 生成特征，每条 -2，最多 -6）：编号真但描述错、格式异常统一、细节丰富无一可回溯。
+### D3 Evidence Quality (12 points)
+Traceable original material (data/API/original text/reproducible steps) 10-12 | verifiable details (person names/dates/version numbers/IDs) 6-9 | only "studies show / experts say" with no provenance 2-5 | pure emotion / unsourced screenshot 0-1.
+**Multimedia warning (from 2026)**: images/video/audio are weak evidence by default (AI generation/face-swap/editing costs approach zero); without reverse image search/metadata/original-source corroboration, treat them as the 0-4 band.
+Deductions (AI-generation traits, -2 each, max -6): real-looking numbers but wrong descriptions, abnormally uniform formatting, rich detail with nothing traceable.
 
-### D4 利益相关（10 分）
-独立第三方无牵扯 8-10｜弱相关（从业者评本行）5-7｜直接获益（厂商夸自家/带货/公关稿）1-4｜唯一受益方=唯一发布方 0。**逆利益证词（自曝家丑）+2。**
+### D4 Vested Interest (10 points)
+Independent third party with no involvement 8-10 | weakly related (practitioner reviewing their own field) 5-7 | direct benefit (vendor praising its own product / selling / PR piece) 1-4 | sole beneficiary = sole publisher 0. **Counter-interest testimony (airing one's own dirty laundry) +2.**
 
-### D5 可证伪与时效（8 分）
-具体可证伪+在有效期内 7-8｜部分可验证/时效不明 3-6｜不可证伪模糊断言/旧闻新炒 0-2。
-**时效衰减**：价格/版本/人事/统计类信息，超 6 个月降一档，超 12 个月按 0-2 档处理。
+### D5 Falsifiability and Timeliness (8 points)
+Concretely falsifiable + within the validity period 7-8 | partially verifiable / timeliness unclear 3-6 | unfalsifiable vague assertion / old news rehashed 0-2.
+**Timeliness decay**: for price/version/personnel/statistics information, one tier down after 6 months, treat as the 0-2 band after 12 months.
 
-### D6 一致性（10 分）· v2 新增
-与已确立事实/官方数据/原始材料交叉比对：无冲突且被旁证支持 8-10｜部分可比对、无矛盾 5-7｜与一手材料矛盾且无法解释 0-4。发现矛盾时**以一手材料为准**，并在结论中写明矛盾点。
+### D6 Consistency (10 points) · new in v2
+Cross-check against established facts / official data / original material: no conflict and supported by circumstantial evidence 8-10 | partially comparable, no contradiction 5-7 | contradicts first-hand material and cannot be explained 0-4. When a contradiction is found, **first-hand material prevails**, and state the point of contradiction in the conclusion.
 
-### D7 传播模式（8 分）· v2 新增
-自然传播、首发可追溯 6-8｜短时间多平台同文案轰炸、账号矩阵特征（注册时间扎堆/历史内容同质）疑似操纵 0-3。**操纵不是内容假的证据，但说明有人花钱让你看见**——动机存疑。
+### D7 Propagation Pattern (8 points) · new in v2
+Natural propagation, first release traceable 6-8 | same copy bombarding multiple platforms in a short time, account-matrix traits (clustered registration dates / homogeneous historical content) suspected manipulation 0-3. **Manipulation is not evidence that the content is false, but it shows someone paid to make you see it** — motive is questionable.
 
-### D8 诉诸实践（8 分）· v2 新增
-可低成本亲自验证（软件可下载实测/方法可亲手复现/产品有试用）6-8｜只能依赖二手转述 2-5｜原则上不可验证 0-1。可实测时**在结论中鼓励并设计最小实测**，实测结果优先于一切评分。
+### D8 Appeal to Practice (8 points) · new in v2
+Verifiable by yourself at low cost (software downloadable and testable / method reproducible by hand / product has a trial) 6-8 | can only rely on second-hand retelling 2-5 | unverifiable in principle 0-1. When it can be tested, **encourage and design a minimal hands-on test in the conclusion**; hands-on results outrank all scoring.
 
-### D9 原作者立场史（8 分）· v2 新增
-有长期准确记录/专业声誉 6-8｜无历史可查 3-5｜有夸大/造谣/软文前科 0-2。机构看采编史，个人看历史发言，平台看审核记录。
-**权威跨域降档**：真实专家在其领域外发言（如物理学家谈医学），按 L3 信源计。
+### D9 Author's Track Record (8 points) · new in v2
+Long-term accurate record / professional reputation 6-8 | no history to check 3-5 | history of exaggeration / rumor / sponsored content 0-2. For institutions look at editing history, for individuals look at historical statements, for platforms look at moderation records.
+**Cross-domain authority downgrade**: a real expert speaking outside their field (e.g. a physicist on medicine) counts as an L3 source.
 
-### D10 反向证据（6 分）· v2 新增
-已主动检索反方说法：反方无实据 5-6｜存在合理质疑但可调和 2-4｜存在有力反证 0-1。**未搜反方不得给分**——只找支持证据是天性，要逆着来。
+### D10 Counter-Evidence (6 points) · new in v2
+Has actively searched for the opposing view: opposing side has no concrete evidence 5-6 | reasonable doubts exist but are reconcilable 2-4 | strong counter-evidence exists 0-1. **No points may be awarded without searching the opposing side** — only seeking supporting evidence is human nature; one must work against it.
 
-## 轻量置信卡（5 维 20 分 · 每次判别同一把尺）
+## Lightweight Confidence Card (5 dimensions, 20 points · the same yardstick every time)
 
-十维 ICS 评的是**外部信息**（真假的可靠性）。但当我要给自己的一条断言定"能说多硬"时，用下面这张**固定锚点**的小卡——
-目的不是更准，而是**每次用同一把尺**，让跨天、跨任务的分数可比。
+The ten-dimension ICS assesses **external information** (the reliability of true/false). But when I want to set "how firmly I can state it" for an assertion of my own, use the small card below with **fixed anchors** —
+the goal is not to be more accurate, but to **use the same yardstick every time**, so that scores are comparable across days and across tasks.
 
-| 维度 | 4 分 | 2 分 | 0 分 |
+| Dimension | 4 points | 2 points | 0 points |
 |---|---|---|---|
-| **来源层级** | 原始文献/一手数据/能指到行号或命令输出 | 二手转述（他人总结、百科、博客） | 我的记忆或印象 |
-| **可复现性** | 别人照同样步骤能得同一结果，步骤已写清 | 部分可复现（依赖未写清的环境） | 不可复现 |
-| **交叉验证** | ≥2 个独立来源一致 | 单一来源 | 无来源 |
-| **时效性** | 当期数据，或写明适用范围与日期 | 有日期但可能过期 | 无日期、来源不明 |
-| **口径一致性** | 单位、口径明确且全篇一致 | 需换算或略含糊但可推 | 口径不明或前后不一致 |
+| **Source level** | Primary literature / first-hand data / can point to a line number or command output | Second-hand retelling (someone else's summary, encyclopedia, blog) | My memory or impression |
+| **Reproducibility** | Others following the same steps get the same result, steps already written down | Partially reproducible (depends on an environment not written down) | Not reproducible |
+| **Cross-validation** | ≥2 independent sources agree | Single source | No source |
+| **Timeliness** | Current-period data, or scope of applicability and date stated | Has a date but may be out of date | No date, source unknown |
+| **Consistency of definitions** | Units and definitions clear and consistent throughout | Needs conversion or slightly vague but inferable | Definitions unclear or inconsistent before and after |
 
-中间档记 1 或 3 分，**必须在扣分理由里写清为什么不是整数档**。
+Intermediate bands score 1 or 3, **and the deduction reasoning must state clearly why it is not an integer band**.
 
-| 总分 | 等级 | 允许的表述 |
+| Total | Grade | Allowed phrasing |
 |---|---|---|
-| 17–20 | **A** | 可直接断言，仍写一句依据 |
-| 13–16 | **B** | 可断言，必须标「依据：…」 |
-| 8–12 | **C** | 只能说「待核实 / 我的推测」，不得进正式清单 |
-| 0–7 | **D** | 不得作结论；要么去查，要么明说不知道 |
+| 17–20 | **A** | Can assert directly, still write one line of basis |
+| 13–16 | **B** | Can assert, must mark "basis: …" |
+| 8–12 | **C** | May only say "'待核实' (to-be-verified) / my speculation", must not enter a formal list |
+| 0–7 | **D** | Must not draw a conclusion; either go check, or say plainly that you don't know |
 
-**三条纪律**：①锚点不许临场改（要改写明改了什么，旧结论按旧尺留档）；②先打分再决定表述，不许倒着凑分；③同一事实多处引用，分数取最低那次。
+**Three disciplines**: ① anchors may not be changed on the spot (if changed, write down what changed; old conclusions are archived under the old yardstick); ② score first and then decide the wording — no reverse-engineering the score to fit the wording; ③ when the same fact is cited in several places, take the lowest score.
 
-**与十维 ICS 的分工**：
-- ICS（上面十维）—— 评**一条外部信息/结论性断言**的真假，输出 0–100 与封顶；
-- 置信卡（本节）—— 评**我自己的一条断言**能说多硬，输出 0–20 与 A/B/C/D。
-- 两者不混用：给外部来源的结论性断言打 ICS 分，给我自己的结论打置信卡分。细则见 `references/置信卡-五维评分.md`。
+**Division of labor with the ten-dimension ICS**:
+- ICS (the ten dimensions above) — assesses the truth of **an external piece of information / conclusive assertion**, outputs 0–100 and the cap;
+- Confidence Card (this section) — assesses how firmly **an assertion of my own** can be stated, outputs 0–20 and A/B/C/D.
+- Never mix the two: apply ICS scoring to conclusive assertions from external sources, and Confidence Card scoring to my own conclusions. Details are in `references/confidence-card-5-dim.md`.
 
-## 封顶规则（硬规则，打完分必查）
+## Cap Rules (hard rules; check after every scoring)
 
-| 触发 | 上限 |
+| Trigger | Ceiling |
 |---|---|
-| 孤证（D2 ≤ 4） | ≤ 59 |
-| 唯一受益方=唯一发布方（D4 = 0） | ≤ 45 |
-| L4 信源（D1 ≤ 2） | ≤ 39 |
-| AI 生成/张冠李戴特征 ≥2 条 | ≤ 29 |
-| 与一手材料直接矛盾（D6 ≤ 4 且矛盾属实） | ≤ 39 |
+| Single-source (D2 ≤ 4) | ≤ 59 |
+| Sole beneficiary = sole publisher (D4 = 0) | ≤ 45 |
+| L4 source (D1 ≤ 2) | ≤ 39 |
+| ≥2 AI-generation / misattribution traits | ≤ 29 |
+| Direct contradiction with first-hand material (D6 ≤ 4 and the contradiction is confirmed) | ≤ 39 |
 
-## 分数段与行动
+## Score Bands and Actions
 
-| 分 | 等级 | 行动 |
+| Score | Grade | Action |
 |---|---|---|
-| 80-100 | 🟢 可引用 | 引用仍注明出处 |
-| 60-79 | 🟡 基本可信 | 标注来源+时间；关键用途抽核一手源 |
-| 40-59 | 🟠 待核实 | 不直接引用；补 L1 源/独立源/亲测后再判 |
-| 20-39 | 🔴 高度存疑 | 默认当谣言；除非逆向上分 |
-| 0-19 | ⚫ 视为假消息 | 可辟谣，不可转发原文 |
+| 80-100 | 🟢 Citable | Still cite the source when quoting |
+| 60-79 | 🟡 Basically credible | Mark source + time; spot-check first-hand sources for key uses |
+| 40-59 | 🟠 '待核实' (to-be-verified) | Do not quote directly; add L1 sources / independent sources / hands-on tests, then judge again |
+| 20-39 | 🔴 Highly doubtful | Treat as rumor by default; unless reversed by upward scoring |
+| 0-19 | ⚫ Treat as fake news | May debunk, must not forward the original text |
 
-## 输出格式（每次评分必出）
+## Output Format (must be produced for every scoring)
 
 ```
-📊 ICS 评分：<终分>/100 <等级>　｜　可达性：<A 有效 / B 受限 / C 不可评>
-信息：<一句话概括>
-├ D1 信源 __/15：……
-├ D2 独立 __/15：……
-├ D3 证据 __/12：……
-├ D4 利益 __/10：……
-├ D5 时效 __/8：……
-├ D6 一致 __/10：……
-├ D7 传播 __/8：……
-├ D8 实践 __/8：……
-├ D9 立场史 __/8：……
-└ D10 反证 __/6：……
-小计 __ → 封顶：触发/未触发（哪条）→ 终分 __
-行动：<按分数段的建议>
-待核实：<给不出证据的点，明示>
+📊 ICS Score: <final score>/100 <grade>  |  Reachability: <A valid / B restricted / C not assessable>
+Information: <one-sentence summary>
+├ D1 Source __/15: ……
+├ D2 Independence __/15: ……
+├ D3 Evidence __/12: ……
+├ D4 Interest __/10: ……
+├ D5 Timeliness __/8: ……
+├ D6 Consistency __/10: ……
+├ D7 Propagation __/8: ……
+├ D8 Practice __/8: ……
+├ D9 Track record __/8: ……
+└ D10 Counter-evidence __/6: ……
+Subtotal __ → Cap: triggered / not triggered (which rule) → Final score __
+Action: <advice by score band>
+To-be-verified: <points where evidence cannot be produced, state explicitly>
 
-🔎 证据清单（供人工核对）
-[E1] 用于 D__ ← 来源：<官方/媒体/受限>｜链接：<url>｜快照：<archive url>
-     原文摘录：「……」（访问于 YYYY-MM-DD）
-[E2] 用于 D__ ← 来源：……｜摘录：「……」
-（无证据的维度写「无」；注水站来源标「疑似注水，已降级」）
+🔎 Evidence List (for human checking)
+[E1] Used for D__ ← Source: <official / media / restricted> | Link: <url> | Snapshot: <archive url>
+     Original excerpt: "……" (accessed YYYY-MM-DD)
+[E2] Used for D__ ← Source: …… | Excerpt: "……"
+(dimensions with no evidence write "none"; content-farm sources mark "suspected content-farm, already downgraded")
 ```
 
-## 铁律
+## Iron Rules
 
-1. **给不出证据的维度按低分处理**，不得按"感觉还行"给中分
-2. 高分≠为真，低分≠为假——评分度量「现在凭什么信它」；**一手实测结果优先于任何评分**
-3. 每条结论标注检索时间与范围；会过期的信息（价格/版本/人事）必须带"截至"
-4. 评分过程可被用户复核：逐维打分必须给出**实际查到的证据**（来源名称、链接、原文摘录或检索结果）+ 具体理由，只写结论不列证据视为未完成；不接受"综合判断"
-5. 维度细则与案例库见 `references/ics-guide.md`，需要细则或演算示例时翻阅
-6. **误判回写**：评分结论事后被事实推翻（高分翻车/低分冤案）时，记入 mistake-notebook，并把案例回写 `references/ics-guide.md`——模型从误判中进化
-7. **置信卡只给总分不给每维扣分理由的，视为没打分**；五维全 4 分几乎不存在，出现就是没真打分
-8. **证据清单不可省**：评分卡后必须附 `🔎 证据清单`，每条标「用于哪一维 + 来源 + 链接/快照 + 原文摘录」；只给分数不给清单，视为未完成
-9. **检索式不可省**：每个实体至少走一遍别称/曾用名/反向检索三种问法；只搜一个名字就下结论视为未完成
-10. **每维必写渠道**：`D1 13/15（渠道：gov.cn 原文；拿到：通报全文）`——只给分数不写渠道视为未完成
-11. **不可达不得伪装成低分**：关键源拿不到时出「不可评」，不出的分不硬凑；B 档要在卡里点名受限维度
-12. **两张卡不许混用**：外部来源的结论性断言用 ICS（0–100 十维 + 封顶），自己的断言用置信卡（0–20 五维）；把置信卡当 ICS 用会给假精确
+1. **Dimensions where you cannot produce evidence are treated as low scores** — no middle score on "feels okay"
+2. High score ≠ true, low score ≠ false — the score measures "on what basis do I trust it now"; **first-hand hands-on test results outrank any score**
+3. Every conclusion states the search time and scope; information that expires (price/version/personnel) must carry "as of"
+4. The scoring process must be re-checkable by the user: per-dimension scores must give **the evidence actually found** (source name, link, original excerpt, or search result) + concrete reasoning; writing only a conclusion without evidence counts as incomplete; "overall judgment" is not accepted
+5. Dimension rules and the case library are in `references/ics-guide.md`; consult it when you need detailed rules or worked examples
+6. **Misjudgment write-back**: when a scoring conclusion is later overturned by facts (high-score crash / low-score wrongful case), record it in mistake-notebook and write the case back into `references/ics-guide.md` — the model evolves from misjudgments
+7. **A Confidence Card that gives only the total and no per-dimension deduction reasoning counts as not scored**; five dimensions all at 4 almost never happens — if it appears, no real scoring was done
+8. **The evidence list cannot be omitted**: after the scorecard there must be a `🔎 Evidence List`, each item marked "which dimension + source + link/snapshot + original excerpt"; giving only scores without the list counts as incomplete
+9. **Search queries cannot be omitted**: for every entity run at least the three phrasings alias/former name/reverse search; concluding after searching only one name counts as incomplete
+10. **Every dimension must write the channel**: `D1 13/15 (channel: gov.cn original text; obtained: full notice)` — only a score without a channel counts as incomplete
+11. **Unreachable must not be disguised as a low score**: when key sources cannot be obtained, output "not assessable"; do not force a score; tier B must name the restricted dimensions in the card
+12. **The two cards must not be mixed**: conclusive assertions from external sources use ICS (0–100 ten dimensions + cap); my own assertions use the Confidence Card (0–20 five dimensions); using the Confidence Card as ICS produces false precision
 
-## 与其他技能的分工
+## Division of Labor with Other Skills
 
-- **evidence-first**：管"我自己输出结论"的证据纪律；info-credibility 管"外部送进来的信息"的可信度。评估他人信息用 ICS，输出自己结论用 evidence-first
-- **mistake-notebook**：评分失误（高分翻车/低分冤案）记入错题本，回写本技能的维度细则
+- **evidence-first**: governs the evidence discipline of "conclusions I output myself"; info-credibility governs the credibility of "information sent in from outside". Use ICS to assess other people's information; use evidence-first to output your own conclusions
+- **mistake-notebook**: scoring errors (high-score crash / low-score wrongful case) go into the mistake notebook and are written back into this skill's dimension rules

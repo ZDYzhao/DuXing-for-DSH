@@ -114,9 +114,9 @@ Check every acceptance criterion before delivering and fix any gap yourself; nev
 
 ## Project Memory
 
-For project-scale tasks, maintain **project memory files** (bundled templates: `templates/project/项目信息.md`, `templates/project/INDEX.md`):
+For project-scale tasks, maintain **project memory files** (bundled templates: `templates/project/project-info.md`, `templates/project/INDEX.md`):
 
-- **`项目信息.md`**: Project rules + "Current Handover" section + decision log. Update the handover section at task end (progress / just finished / next step / pitfalls) so fresh sessions resume instantly.
+- **`project-info.md`**: Project rules + "Current Handover" section + decision log. Update the handover section at task end (progress / just finished / next step / pitfalls) so fresh sessions resume instantly.
 - **Size ceiling**: Full file <= 25 KB; "Current Handover" <= 4 KB; archive older entries into `archive/`.
 - **Index**: Directories with >30 documents must maintain `INDEX.md` (exempt temp/cache/backup/drafts).
 - Record general lessons from one-off tasks in `docs/decisions-<topic>.md`, not raw logs.

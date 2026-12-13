@@ -31,7 +31,7 @@
 ## 文件
 
 - `SKILL.md`：规则主体
-- `references/核验清单与检查器.md`：按产物类型的检查器清单、反例测试方法、反模式
+- `references/verification-checklist-and-checkers.md`：按产物类型的检查器清单、反例测试方法、反模式
 
 ## 检查器优先用现成（v1.0）
 
